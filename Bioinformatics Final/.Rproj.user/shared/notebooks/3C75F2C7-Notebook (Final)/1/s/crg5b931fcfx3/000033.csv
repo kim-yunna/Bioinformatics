@@ -1,0 +1,5 @@
+"0",""
+"0","#M2 Enrichment (Metaplasia vs. Gastritis)"
+"0","M2_de_MvG <- de_meta_vs_gastritis[rownames(de_meta_vs_gastritis) %in% m2_genes, ]"
+"0","M2_de_MvG$signif <- M2_de_MvG$p_val < 0.01"
+"0","M2_de_MvG"

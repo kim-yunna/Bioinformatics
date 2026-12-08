@@ -1,0 +1,345 @@
+---
+title: "Bioinformatics - Immunology Final"
+output: github_document
+---
+
+```{r}
+# Use Census API to Query desired data as a Seurat Object
+library(cellxgene.census)
+library(dplyr)
+library(Seurat)
+
+# Open the Census
+census <- open_soma(census_version = "2025-01-30")
+
+# --------- Dataset ---------
+# Determine the appropriate dataset ID
+datasets_df <- census$get("census_info")$get("datasets")$read()$concat() %>% as.data.frame()
+# Inspect the dataframe to find the desired dataset ID
+#	UMAP of Cancer Data integration: '7bb64315-9e5a-41b9-9235-59acf9642a3e' 
+# UMAP of all data: 'e5233a94-9e43-418c-8209-6f1400c31530'
+
+# --------- Metadata ---------
+
+# Access the cell metadata (obs) for Homo sapiens
+cell_metadata <- census$get("census_data")$get("homo_sapiens")$obs
+
+# Read the filtered cell metadata
+cell_metadata <- cell_metadata$read(
+  value_filter = "dataset_id == 'e5233a94-9e43-418c-8209-6f1400c31530' & tissue_general == 'stomach' & disease %in% c('gastric intestinal metaplasia','gastritis', 'normal') & cell_type == 'macrophage'",
+  column_names = c("dataset_id", "cell_type", "tissue_general", "tissue", "disease", "donor_id"))
+
+# Concatenates results to an Arrow Table
+cell_metadata <-  cell_metadata$concat()
+# Convert to R tibble (dataframe)
+cell_metadata <-  as.data.frame(cell_metadata)
+
+# --------- RNA-seq data ---------
+
+#Query the RNA-seq data from census
+
+# Define cell metadata filter
+obs_value_filter <- "dataset_id == '7bb64315-9e5a-41b9-9235-59acf9642a3e' & tissue_general == 'stomach' & disease %in% c('gastric intestinal metaplasia', 'gastritis', 'normal') & cell_type == 'macrophage'"
+
+# Retrieve normalized RNA expression data as a Seurat object and filter for desired observations
+seurat_obj <- cellxgene.census::get_seurat(
+  census=census, organism = "homo_sapiens", 
+  obs_value_filter = obs_value_filter,  # Filtering based on cell metadata
+  var_value_filter = NULL,  # Filtering based on selected genes, we will take all genes that were measured for the cells chosen
+  X_layers = c(counts = "normalized"),  # Retrieve normalized counts for each variable
+  obs_column_names = c("cell_type", "tissue_general", "tissue", "disease", "donor_id"))  # Include relevant metadata
+
+# Print the Seurat object summary
+print(seurat_obj)
+
+census$close()
+```
+
+```{r}
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+
+# --------- QUALITY CONTROL (QC) ---------
+
+# Remove genes that are not expressed in any cell
+seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = "counts")) > 0])
+
+# --------- CHECK HOW MANY GENES REMAIN ---------
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste("Number of genes remaining after QC1:", num_genes_remaining))
+
+# Filter out genes with very low expression (optional)
+min_cells <- 3  # Set minimum number of cells a gene must be detected in
+seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = "counts") > 0) >= min_cells])
+
+# --------- CHECK HOW MANY GENES REMAIN ---------
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste("Number of genes remaining after QC2:", num_genes_remaining))
+seurat_obj 
+```
+
+```{r}
+# Replace Ensembl IDs with gene symbols for readability
+library(biomaRt)
+
+# Connect to the Ensembl BioMart database 
+ensembl <- useMart("ensembl", dataset = "hsapiens_gene_ensembl")
+# Extract Ensembl IDs from PCA results
+ensembl_ids <- rownames(seurat_obj)
+
+# Query BioMart to retrieve Gene Symbols
+gene_conversion <- getBM(
+    attributes = c("ensembl_gene_id", "hgnc_symbol"),
+    filters = "ensembl_gene_id",
+    values = ensembl_ids,
+    mart = ensembl
+)
+# Ensure no missing values and remove duplicates
+gene_conversion <- gene_conversion[gene_conversion$hgnc_symbol != "" & !duplicated(gene_conversion$ensembl_gene_id), ]
+rownames(gene_conversion) <- gene_conversion$ensembl_gene_id
+
+# Ensure only matching Ensembl IDs are used
+common_ensembl_ids <- intersect(rownames(seurat_obj), gene_conversion$ensembl_gene_id)
+
+# Subset gene_conversion to only contain matching IDs
+gene_conversion_filtered <- gene_conversion[gene_conversion$ensembl_gene_id %in% common_ensembl_ids, ]
+
+# Set Ensembl IDs as rownames for easier merging
+rownames(gene_conversion_filtered) <- gene_conversion_filtered$ensembl_gene_id
+
+# Extract current row names (Ensembl IDs) in Seurat object
+ensembl_ids <- rownames(seurat_obj)
+
+# Replace Ensembl IDs with Gene Symbols where available
+new_gene_names <- gene_conversion_filtered[ensembl_ids, "hgnc_symbol"]
+
+# Keep original Ensembl ID where no symbol is found
+new_gene_names[is.na(new_gene_names)] <- ensembl_ids[is.na(new_gene_names)]
+
+# Extract raw counts and update rownames
+counts_matrix <- GetAssayData(seurat_obj, layer = "counts")
+rownames(counts_matrix) <- new_gene_names  # Apply the new names here
+
+# Create a new Seurat object with updated gene names
+seurat_all <- CreateSeuratObject(counts = counts_matrix, meta.data = seurat_obj@meta.data)
+
+rownames(seurat_all)
+```
+
+```{r}
+# --------- Perform Clustering Analysis ---------
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+seurat_all <- FindVariableFeatures(seurat_all, selection.method = "vst", nfeatures = 2000) %>% ScaleData() %>% RunPCA()
+ElbowPlot(seurat_all)  # Find optimal PCs
+
+seurat_all <- RunUMAP(seurat_all, dims = 1:10) %>% FindNeighbors(dims = 1:10) %>% FindClusters(resolution = 0.8)  # Adjust resolution
+
+DimPlot(seurat_all, reduction = "umap", label = TRUE, group.by = "seurat_clusters")
+DimPlot(seurat_all, reduction = "umap", label = FALSE, group.by = c("disease","donor_id", "tissue"))
+
+
+# Get top PCA loadings (genes contributing most to PCA)
+top_pca_genes <- Loadings(seurat_all, reduction = "pca")[, 1:3]  # First 2 PCs (UMAP uses these)
+head(top_pca_genes, 10)
+```
+
+```{r}
+library(harmony)
+
+# --------- Perform Clustering Analysis ---------
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+seurat_all <- FindVariableFeatures(seurat_all, selection.method = "vst", nfeatures = 2000) %>% ScaleData() %>% RunPCA()
+#use harmony to regress out relationships regress out both tissue-type and donor-specific effects
+# downstream clusters reflect more of the macrophage/disease biology by controlling for unwanted batch effects
+seurat_all <- RunHarmony(seurat_all, group.by.vars = c("tissue", "donor_id"), reduction    = "pca", dims.use = 1:30) %>%
+  RunUMAP(reduction = "harmony", dims = 1:30) %>%
+  FindNeighbors(dims = 1:30) %>%
+  FindClusters(resolution = 0.8) %>% # Adjust resolution
+  RunUMAP(dims = 1:30)
+
+DimPlot(seurat_all, reduction = "umap", label = TRUE, group.by = "seurat_clusters")
+#DimPlot(seurat_control, reduction = "umap", label = FALSE, group.by = c("disease","donor_id", "tissue"))
+#DimPlot(seurat_control, reduction = "umap", label = FALSE, group.by = "donor_id")
+#DimPlot(seurat_control, reduction = "umap", label = FALSE, group.by = "tissue")
+```
+
+```{r}
+Idents(seurat_all) <- "disease"
+# Identify differentially expressed genes between 'gastric intestinal metaplasia', 'gastritis', 'normal'
+de_genes <- FindMarkers(seurat_all, ident.1 = "gastric intestinal metaplasia", ident.2 = "gastritis", logfc.threshold = 0.25)
+# Print top differentially expressed genes
+print(de_genes)
+de_genes <- FindMarkers(seurat_all, ident.1 = "gastric intestinal metaplasia", ident.2 = "normal", logfc.threshold = 0.25)
+# Print top differentially expressed genes
+print(de_genes)
+de_genes <- FindMarkers(seurat_all, ident.1 = "normal", ident.2 = "gastritis", logfc.threshold = 0.25)
+# Print top differentially expressed genes
+print(de_genes)
+```
+
+```{r}
+
+```
+
+```{r}
+Idents(seurat_all) <- "disease"
+# Identify differentially expressed genes between 'gastric intestinal metaplasia', 'gastritis', 'normal'
+de_genes <- FindMarkers(seurat_all, ident.1 = "gastric intestinal metaplasia", ident.2 = "gastritis", logfc.threshold = 0.25)
+# Print top differentially expressed genes
+print(de_genes)
+de_genes <- FindMarkers(seurat_all, ident.1 = "gastric intestinal metaplasia", ident.2 = "normal", logfc.threshold = 0.25)
+# Print top differentially expressed genes
+print(de_genes)
+de_genes <- FindMarkers(seurat_all, ident.1 = "normal", ident.2 = "gastritis", logfc.threshold = 0.25)
+# Print top differentially expressed genes
+print(de_genes)
+```
+
+```{r}
+# Set cluster identities and subset for relevant conditions
+Idents(seurat_all) <- seurat_all$seurat_clusters
+
+# Count normal vs chronic rhinitis within each cluster
+disease_counts<- table(seurat_all$seurat_clusters, seurat_all$disease)
+
+# Print the table
+print(disease_counts[, c("normal", "chronic rhinitis")])
+```
+
+```{r}
+library(SingleR)
+library(celldex)
+library(Seurat)
+
+monaco_ref <- MonacoImmuneData()
+
+# Restrict reference labels to Th1, Th2, and Treg cells
+selected_labels <- c("Th1 cells", "Th2 cells","Th17 cells", "T regulatory cells")
+#selected_labels <- c("Th1 cells", "Th2 cells","Th17 cells", "T regulatory cells", "Naive CD4 T cells", "Terminal effector CD4 T cells")
+
+# I promtped GPT to filter the reference dataset to include only the selected labels
+monaco_ref_filtered <- monaco_ref[, monaco_ref$label.fine %in% selected_labels]
+
+# Convert Seurat object to a SingleCellExperiment format
+SCE_all <- as.SingleCellExperiment(seurat_all)
+
+# Annotate CD4+ T cells with Monaco Immune Data reference (using label.fine for detailed annotation)
+SCAnn <- SingleR(test = SCE_all, ref = monaco_ref_filtered, labels = monaco_ref_filtered$label.fine)
+
+# Store the predicted labels in the Seurat object metadata
+seurat_all$Annotations <- SCAnn$labels
+
+DimPlot(seurat_all, group.by = "Annotations", label = TRUE, repel = TRUE)
+```
+
+```{r}
+# --------- Subset Seurat by Disease ---------
+# Ensure "disease" is a metadata column
+Idents(seurat_all) <- "disease"
+
+# Split the dataset into 'gastric intestinal metaplasia', 'gastritis', 'normal' groups
+seurat_normal <- subset(seurat_all, idents = "normal")
+seurat_gastritis <- subset(seurat_all, idents = "gastritis")
+seurat_metaplasia <- subset(seurat_all, idents = "gastric intestinal metaplasia")
+
+print(seurat_normal)
+print(seurat_gastritis)
+print(seurat_metaplasia)
+```
+
+```{r}
+# --------- Annotate ---------
+
+# Convert Seurat object to SingleCellExperiment format
+SCE_chronic <- as.SingleCellExperiment(seurat_chronic)
+
+# Run SingleR using the filtered reference
+SCAnn_chronic <- SingleR(test = SCE_chronic, ref = monaco_ref_filtered, labels = monaco_ref_filtered$label.fine)
+
+# Store the predicted labels in the Seurat object
+seurat_chronic$Annotations <- SCAnn_chronic$labels
+
+df_chronic_tcells <- as.data.frame(table(seurat_chronic$Annotations)) 
+# Rename the columns for clarity
+colnames(df_chronic_tcells) <- c("Cell_Type", "Cell_Count")
+
+# Calculate the proportion of each cell type
+df_chronic_tcells$Proportion <- df_chronic_tcells$Cell_Count /sum(df_chronic_tcells$Cell_Count)
+
+# Display the updated dataframe
+print(df_chronic_tcells)
+
+# Convert Seurat object to SingleCellExperiment format
+SCE_normal <- as.SingleCellExperiment(seurat_normal)
+
+# Run SingleR using the filtered reference
+SCAnn_normal <- SingleR(test = SCE_normal, ref = monaco_ref_filtered, labels = monaco_ref_filtered$label.fine)
+
+# Store the predicted labels in the Seurat object
+seurat_normal$Annotations <- SCAnn_normal$labels
+
+df_normal_tcells <- as.data.frame(table(seurat_normal$Annotations)) 
+# Rename the columns for clarity
+colnames(df_normal_tcells) <- c("Cell_Type", "Cell_Count")
+
+# Calculate the proportion of each cell type
+df_normal_tcells$Proportion <- df_normal_tcells$Cell_Count / sum(df_normal_tcells$Cell_Count)
+
+# Display the updated dataframe
+print(df_normal_tcells)
+```
+
+<https://www.biocompare.com/Editorial-Articles/569888-A-Guide-to-T-Cell-Markers/>
+
+```{r}
+Idents(seurat_all) <- seurat_all$seurat_clusters
+th2_markers <- c("IL5", "IL13","IL2RA", "GATA3", "CCR4", "PTGDR2", "FOXP3", "IL10", "IL22", "IL17A", "IL17F")
+VlnPlot(seurat_all, features = th2_markers, group.by = "seurat_clusters", 
+        pt.size = 0, log = TRUE)  # Log scale for better visualization
+FeaturePlot(seurat_all, features = th2_markers, cols = c("lightgrey", "blue"))
+
+DotPlot(seurat_all,features=th2_markers,dot.scale = 3)
+```
+
+```{r}
+# Subset the Seurat object to include only Th2 cells
+seurat_th2 <- subset(seurat_all, subset = Annotations == "Th2 cells")
+
+Idents(seurat_th2) <- "disease"
+th2_markers <- c("IL5", "IL13", "IL10RA", "IL10RB", "STAT6", "GATA3") #IL4 expression not detected
+
+VlnPlot(seurat_th2, features = th2_markers, group.by = "disease", 
+        pt.size = 0, log = FALSE)  # Log scale not used due to small number of cells
+DotPlot(seurat_th2,features=th2_markers,dot.scale = 10)
+```
+
+```{r}
+Idents(seurat_th2) <- "disease"
+# Identify differentially expressed genes between normal and chronic rhinitis
+de_genes_th2 <- FindMarkers(seurat_th2, ident.1 = "chronic rhinitis", ident.2 = "normal", logfc.threshold = 0.25)
+
+# Print top differentially expressed genes
+print(de_genes_th2)
+```
+
+```{r}
+# Subset the Seurat object to include only Th1 cells
+seurat_th1 <- subset(seurat_all, subset = Annotations == "Th1 cells")
+
+Idents(seurat_th1) <- "disease"
+th1_markers <- c("IFNG", "IL2", "IL6", "TBX21","IL12", "CTLA4")
+# Plot violin plots 
+VlnPlot(seurat_th2, features = th1_markers, group.by = "disease", 
+        pt.size = 0, log = TRUE)  # Log scale not used due to small number of cells
+DotPlot(seurat_th1,features=th1_markers,dot.scale = 10)
+```
+
+```{r}
+# Subset the Seurat object to include only Treg cells
+seurat_Treg <- subset(seurat_all, subset = Annotations == "T regulatory cells")
+
+Idents(seurat_Treg) <- "disease"
+Treg_markers <- c("IL10", "TGFB1", "CTLA4", "IL2RG", "IL2RA", "FOXP3")
+VlnPlot(seurat_Treg, features = Treg_markers, group.by = "disease", 
+        pt.size = 0, log = FALSE)  # Log scale for better visualization
+DotPlot(seurat_Treg,features=Treg_markers,dot.scale = 10)
+```

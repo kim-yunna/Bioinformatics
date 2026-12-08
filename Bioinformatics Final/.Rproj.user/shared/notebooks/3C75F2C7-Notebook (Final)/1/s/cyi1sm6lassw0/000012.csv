@@ -1,0 +1,168 @@
+"0","# --------- Perform Clustering Analysis ---------"
+"0","# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/"
+"0","seurat_all <- FindVariableFeatures(seurat_all, selection.method = ""vst"", nfeatures = 2000) %>% ScaleData() %>% RunPCA()"
+"2","Calculating gene variances"
+"2","
+"
+"2","0%   10   20   30   40   50   60   70   80   90   100%
+"
+"2","[----|----|----|----|----|----|----|----|----|----|
+"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","|
+"
+"2","Calculating feature variances of standardized and clipped values"
+"2","
+"
+"2","0%   10   20   30   40   50   60   70   80   90   100%
+"
+"2","[----|----|----|----|----|----|----|----|----|----|
+"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","|
+"
+"2","Centering and scaling data matrix
+"
+"2","  |                                                                                                                                                             "
+"2","  |                                                                                                                                                       |   0%"
+"2","  |                                                                                                                                                             "
+"2","  |============================================================================                                                                           |  50%"
+"2","  |                                                                                                                                                             "
+"2","  |=======================================================================================================================================================| 100%"
+"2","
+"
+"2","PC_ 1 
+Positive:  TPT1, MT-ATP6, YWHAH, MT-CYB, APOC3, C1QB, MT-ND3, HLA-DRB1, LIPF, GIMAP7 
+	   CBR1, APOA1, CHGA, SEPTIN7, APOE, APOA4, PHGR1, SSB, PGA5, SNX6 
+	   CST3, ACTB, TRAPPC1, PPA1, FABP1, ANTKMT, PTMS, TYMS, CKLF, HMGB2 
+Negative:  FOSB, ZFP36, KLF6, HSPA1A, DUSP1, FOS, IER3, HSPA1B, DNAJB1, JUNB 
+	   CD83, NEAT1, JUN, EGR1, CCL4, GADD45B, CCL3, CXCL8, CXCL2, ATF3 
+	   CCL4L2, RGS1, CCL3L3, JUND, IER2, NR4A2, TNFAIP3, KLF4, IGHA1, GPR183 
+PC_ 2 
+Positive:  FTH1, C15orf48, ACTB, G0S2, HLA-DRB5, GPR183, TIMP1, PLAUR, PPA1, CD1E 
+	   CD52, CD1C, CKLF, EREG, ALOX5AP, INSIG1, LYZ, IL1B, TXN, SELENOK 
+	   CCR7, FCER1A, SOD2, SDS, NFKBIA, CD86, CXCL8, CXCL3, HLA-DRB1, AREG 
+Negative:  RNASE1, F13A1, FOLR2, SELENOP, GKN1, DAB2, S100P, STAB1, PHGR1, TFF2 
+	   MT-ND3, TFF1, SLC40A1, MT-ATP6, MUC1, LGMN, FOSB, FOS, MS4A4A, MUC5AC 
+	   MT-ND1, GKN2, CTSC, APOA1, GAST, IFI27, EGR1, BLVRB, PSCA, JUN 
+PC_ 3 
+Positive:  FTH1, FABP1, FTL, SOD2, CXCL3, CXCL8, INSIG1, ACP5, PLAUR, PHGR1 
+	   MMP12, CXCL2, GPR183, CXCL1, MMP9, APOA1, PRAP1, LGALS4, SELENOK, CTSD 
+	   APOC3, PIGR, TXN, SELENOP, REG1A, C15orf48, IFI27, ADAMDEC1, WTAP, BIRC3 
+Negative:  FOS, YWHAH, HMGB2, TYMS, NUDT1, JUN, ZFP36L2, ARL14EP, HSP90AA1, CCNY 
+	   CKLF, TMOD3, PLAC8, KMT2A, STMN1, CCND3, RBM10, L3MBTL2, FOSB, DNAJB1 
+	   RBMX2, SNRNP25, ARMC1, STK3, H4C3, ZNF302, KIF22, CDKN1C, EGR1, ALOX5AP 
+PC_ 4 
+Positive:  APOE, SELENOP, CTSC, SLC40A1, C1QB, MS4A4A, FOLR2, APOC1, F13A1, CXCL12 
+	   CFD, RNASE1, PLTP, CD14, STAB1, LGMN, SULT1A1, PTGDS, FUCA1, HSDL2 
+	   BLVRB, SERPING1, TXNIP, DAB2, CTSD, CFAP97, DHRS7, HOMER3, SNX6, CRYL1 
+Negative:  APOC3, APOA1, FABP1, PIGR, LGALS4, CHGA, PRAP1, APOA4, DGKA, MAST3 
+	   PPP1R16A, PHGR1, TENT5C, LRR1, DEFA5, IFI27, PDCL, NKAPD1, RBP2, AURKB 
+	   PHRF1, PTPA, THAP4, MT-CO2, CYP3A5, TFF3, ITGA2, HYI, EPB41L4B, LINC01133 
+PC_ 5 
+Positive:  ARL14EP, PTPA, NOTCH2, TXNL4B, WDFY3, BRWD3, DDX56, BMF, DTD1, PIAS1 
+	   ENOX2, KMT2A, EBAG9, FADS1, HDAC8, PTPRN2-AS1, LYRM7, UEVLD, TCAF1, RBM12B 
+	   CCND3, PDK3, RUBCN, STK3, ABCD1, GCNT1, EFCAB14, NFIC, CASP7, KLHL42 
+Negative:  CKLF, YWHAH, TYMS, HMGB2, MAD2L1, FKBP3, PSCA, H1-10, LIPF, ALOX5AP 
+	   SSB, H4C3, EGR1, CIAO1, CA2, HSP90AA1, CD1C, FOSB, THOC7, MRPL47 
+	   PGC, LARP7, S100A4, RING1, H1-4, JUN, FOS, IER2, TPX2, HPGD 
+"
+"0","ElbowPlot(seurat_all)  # Find optimal PCs"

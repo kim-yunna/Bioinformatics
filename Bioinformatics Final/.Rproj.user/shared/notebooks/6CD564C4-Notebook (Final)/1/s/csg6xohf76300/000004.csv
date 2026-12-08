@@ -1,0 +1,31 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuXG4jTTEgRW5yaWNobWVudCAoZ2FzdHJpdGlzIHZzLiBub3JtYWwpXG5NMV9kZV9Hdk4gPC0gZGVfZ2FzdHJpdGlzX3ZzX25vcm1hbFtyb3duYW1lcyhkZV9nYXN0cml0aXNfdnNfbm9ybWFsKSAlaW4lIG0xX2dlbmVzLCBdXG5NMV9kZV9Hdk4kc2lnbmlmIDwtIE0xX2RlX0d2TiRwX3ZhbCA8IDAuMDFcbk0xX2RlX0d2TlxuYGBgIn0= -->
+
+```r
+
+#M1 Enrichment (gastritis vs. normal)
+M1_de_GvN <- de_gastritis_vs_normal[rownames(de_gastritis_vs_normal) %in% m1_genes, ]
+M1_de_GvN$signif <- M1_de_GvN$p_val < 0.01
+M1_de_GvN
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+
+#M1 Enrichment (gastritis vs. normal)
+M1_de_GvN <- de_gastritis_vs_normal[rownames(de_gastritis_vs_normal) %in% m1_genes, ]
+M1_de_GvN$signif <- M1_de_GvN$p_val < 0.01
+M1_de_GvN
+```"
+"1","
+<!-- rnb-frame-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbImRhdGEuZnJhbWUiXSwibnJvdyI6MTAsIm5jb2wiOjYsInN1bW1hcnkiOnsiRGVzY3JpcHRpb24iOlsiZGYgWzEwIMOXIDZdIl19fSwicmRmIjoiSDRzSUFBQUFBQUFBQXd0eWlURG1pdUJpWUdCZ1ptQmhZV0pnWmdVeUdWaERROXgwTFJnWWdBSU1ESXdNTEF5Y0lMb0NxRWdZeUdBRFlqNGc1cko3RzhNeisxanRCUHNKTS93YXRsUmNzbC8wOVdqWmdSZDM3WmRIWi8xdVBtaHJ2Mlg5MXIvTTNtZnN0K2w2WGxReTVMRS84T05JWHlwdmhmMkQ4K25MQlU5dzJELzljbjlOY1VPWC9ldUNpdjk1WHdOZzV0by9MTnA3WnRGYUJmdjdjV3FQZHBRNjJOOXpXNWRqZndsSUgzLzR3WWRSd1A3ZXhmMkhJeU1DN085MVBEL0F3ZmJBL3Y0QlVkWHE5MERhVENqaXVXQ0QvWDFuMDgvNXp3VHNieC9mejd0b0ZRUGMzTHVQZzcrZnV5bHV2OWtZREJpZ3dQNnUvMzNybENoWis0MXFMeXV1L1AxaWZ3MUVmZDRHVTJlLzFiN203Y1NNWXZ2dHZXQ0ZNSFZ3Yzg5b2ZEM1VINk5wUHlsdk9raUYvU0lvZlJWcTdzRk9jKzlqeXovWVgvSzk5SEhsNytkdytRMkxyM1BaRml5Qm03OXVSK0RyVnJrZGNIT1BybjJnbjVieDNQNEQxSjBVMGlBem9aaVJnU2lBa2dCWTh4SnpVNHVCREFGd0lvQUtGc1NYSmVaQU9WeUpaZW54T2ZucFJtN09jT25rRWoxRFpJNFJsTU1KMWhpZm1KSUZGV0Fyemt6UHkweERzNVN6S0w5Y0Q5bGlMcWdFaTZlUG9STVMyeEZtaVhPRXM0OGxUTUxaeGN3Q3hnN3hDVEpDaUZ1WVFkbk1uajVtU01JR1NNcE5ZRTREbVdsb2dCNGV5VG1KeFRCbndRUzVVaEpMRXZYU2lvQXVCdkwrb1dsaHp5OG95Y3pQQTJwaUF1VWtWalROakVWb0FnS2xlU0MvcCtnbVo1VG1aZXVhR0NCRkh3anpRbWt1SkRZYnhFNm0vMUN6V0dHZVNNMUx6OHhMaFRrK0p6RXBGUlp2Zk1CQUJvZXhYa0ZSWmw0SnpDdEEwV0s5a3Z3U1JQd201K2ZBUk1DZVkvZ0hBQU45SGZCQkJBQUEifQ== -->
+
+<div data-pagedtable=\"false\">
+  <script data-pagedtable-source type=\"application/json\">
+{\"columns\":[{\"label\":[\"\"],\"name\":[\"_rn_\"],\"type\":[\"\"],\"align\":[\"left\"]},{\"label\":[\"p_val\"],\"name\":[1],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"avg_log2FC\"],\"name\":[2],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"pct.1\"],\"name\":[3],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"pct.2\"],\"name\":[4],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"p_val_adj\"],\"name\":[5],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"signif\"],\"name\":[6],\"type\":[\"lgl\"],\"align\":[\"right\"]}],\"data\":[{\"1\":\"1.399973e-05\",\"2\":\"0.5452565\",\"3\":\"0.467\",\"4\":\"0.220\",\"5\":\"0.1693688\",\"6\":\"TRUE\",\"_rn_\":\"IL1B\"},{\"1\":\"1.620600e-02\",\"2\":\"0.4901216\",\"3\":\"0.075\",\"4\":\"0.018\",\"5\":\"1.0000000\",\"6\":\"FALSE\",\"_rn_\":\"IL1A\"},{\"1\":\"3.703134e-02\",\"2\":\"0.4730640\",\"3\":\"0.000\",\"4\":\"0.036\",\"5\":\"1.0000000\",\"6\":\"FALSE\",\"_rn_\":\"CXCL9\"},{\"1\":\"4.561934e-02\",\"2\":\"0.4809499\",\"3\":\"0.458\",\"4\":\"0.333\",\"5\":\"1.0000000\",\"6\":\"FALSE\",\"_rn_\":\"CD68\"},{\"1\":\"8.080614e-02\",\"2\":\"0.4815521\",\"3\":\"0.067\",\"4\":\"0.137\",\"5\":\"1.0000000\",\"6\":\"FALSE\",\"_rn_\":\"TLR2\"},{\"1\":\"8.662855e-02\",\"2\":\"0.4771060\",\"3\":\"0.358\",\"4\":\"0.286\",\"5\":\"1.0000000\",\"6\":\"FALSE\",\"_rn_\":\"CD86\"},{\"1\":\"1.325918e-01\",\"2\":\"0.4960988\",\"3\":\"0.075\",\"4\":\"0.036\",\"5\":\"1.0000000\",\"6\":\"FALSE\",\"_rn_\":\"IL6\"},{\"1\":\"5.253180e-01\",\"2\":\"0.4876753\",\"3\":\"0.083\",\"4\":\"0.065\",\"5\":\"1.0000000\",\"6\":\"FALSE\",\"_rn_\":\"CD80\"},{\"1\":\"6.861418e-01\",\"2\":\"0.4884772\",\"3\":\"0.092\",\"4\":\"0.083\",\"5\":\"1.0000000\",\"6\":\"FALSE\",\"_rn_\":\"TLR4\"},{\"1\":\"8.574796e-01\",\"2\":\"0.4340665\",\"3\":\"0.067\",\"4\":\"0.060\",\"5\":\"1.0000000\",\"6\":\"FALSE\",\"_rn_\":\"CXCL10\"}],\"options\":{\"columns\":{\"min\":{},\"max\":[10],\"total\":[6]},\"rows\":{\"min\":[10],\"max\":[10],\"total\":[10]},\"pages\":{}}}
+  </script>
+</div>
+
+<!-- rnb-frame-end -->
+"

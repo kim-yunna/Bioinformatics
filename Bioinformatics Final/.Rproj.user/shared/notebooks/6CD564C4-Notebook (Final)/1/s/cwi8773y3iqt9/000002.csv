@@ -1,0 +1,133 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBVc2UgQ2Vuc3VzIEFQSSB0byBRdWVyeSBkZXNpcmVkIGRhdGEgYXMgYSBTZXVyYXQgT2JqZWN0XG5saWJyYXJ5KGNlbGx4Z2VuZS5jZW5zdXMpXG5saWJyYXJ5KGRwbHlyKVxubGlicmFyeShTZXVyYXQpXG5cbiMgT3BlbiB0aGUgQ2Vuc3VzXG5jZW5zdXMgPC0gb3Blbl9zb21hKGNlbnN1c192ZXJzaW9uID0gXCIyMDI1LTAxLTMwXCIpXG5cbiMgLS0tLS0tLS0tIERhdGFzZXQgLS0tLS0tLS0tXG4jIERldGVybWluZSB0aGUgYXBwcm9wcmlhdGUgZGF0YXNldCBJRFxuZGF0YXNldHNfZGYgPC0gY2Vuc3VzJGdldChcImNlbnN1c19pbmZvXCIpJGdldChcImRhdGFzZXRzXCIpJHJlYWQoKSRjb25jYXQoKSAlPiUgYXMuZGF0YS5mcmFtZSgpXG4jIEluc3BlY3QgdGhlIGRhdGFmcmFtZSB0byBmaW5kIHRoZSBkZXNpcmVkIGRhdGFzZXQgSURcbiNcdFVNQVAgb2YgQ2FuY2VyIERhdGEgaW50ZWdyYXRpb246ICc3YmI2NDMxNS05ZTVhLTQxYjktOTIzNS01OWFjZjk2NDJhM2UnIFxuIyBVTUFQIG9mIGFsbCBkYXRhOiAnZTUyMzNhOTQtOWU0My00MThjLTgyMDktNmYxNDAwYzMxNTMwJ1xuXG4jIC0tLS0tLS0tLSBNZXRhZGF0YSAtLS0tLS0tLS1cblxuIyBEZXRlcm1pbmUgdGhlIGFwcHJvcHJpYXRlIGRhdGFzZXQgSURcbiNkYXRhc2V0c19kZiA8LSBjZW5zdXMkZ2V0KFwiY2Vuc3VzX2luZm9cIikkZ2V0KFwiZGF0YXNldHNcIikkcmVhZCgpJGNvbmNhdCgpICU+JSBhcy5kYXRhLmZyYW1lKClcblxuIyBJbnNwZWN0IHRoZSBjb2x1bW4gbmFtZXMgc28geW91IGtub3cgd2hhdCB0byBmaWx0ZXIgb246XG4jbmFtZXMoZGF0YXNldHNfZGYpICAjIHNob3VsZCBzaG93IHlvdSAnZGF0YXNldF9pZCcsICd0aXRsZScsICdjaXRhdGlvbicsIGV0Yy5cbiMgXCJzb21hX2pvaW5pZCA9PSAxNDI4XG5cbiMgQWNjZXNzIHRoZSBjZWxsIG1ldGFkYXRhIChvYnMpIGZvciBIb21vIHNhcGllbnNcbmNlbGxfbWV0YWRhdGEgPC0gY2Vuc3VzJGdldChcImNlbnN1c19kYXRhXCIpJGdldChcImhvbW9fc2FwaWVuc1wiKSRvYnNcblxuIyBSZWFkIHRoZSBmaWx0ZXJlZCBjZWxsIG1ldGFkYXRhXG5jZWxsX21ldGFkYXRhIDwtIGNlbGxfbWV0YWRhdGEkcmVhZChcbiAgdmFsdWVfZmlsdGVyID0gXCJkYXRhc2V0X2lkID09ICdlNTIzM2E5NC05ZTQzLTQxOGMtODIwOS02ZjE0MDBjMzE1MzAnICYgdGlzc3VlX2dlbmVyYWwgPT0gJ3N0b21hY2gnICYgZGlzZWFzZSAlaW4lIGMoJ2dhc3RyaWMgaW50ZXN0aW5hbCBtZXRhcGxhc2lhJywnZ2FzdHJpdGlzJywgJ25vcm1hbCcpICYgY2VsbF90eXBlID09ICdtYWNyb3BoYWdlJ1wiLFxuICBjb2x1bW5fbmFtZXMgPSBjKFwiZGF0YXNldF9pZFwiLCBcImNlbGxfdHlwZVwiLCBcInRpc3N1ZV9nZW5lcmFsXCIsIFwidGlzc3VlXCIsIFwiZGlzZWFzZVwiLCBcImRvbm9yX2lkXCIpKSRjb25jYXQoKVxuXG4jIENvbnZlcnQgdG8gUiB0aWJibGUgKGRhdGFmcmFtZSlcbmNlbGxfbWV0YWRhdGEgPC0gIGFzLmRhdGEuZnJhbWUoY2VsbF9tZXRhZGF0YSlcblxuIyAtLS0tLS0tLS0gUk5BLXNlcSBkYXRhIC0tLS0tLS0tLVxuXG4jUXVlcnkgdGhlIFJOQS1zZXEgZGF0YSBmcm9tIGNlbnN1c1xuXG4jIERlZmluZSBjZWxsIG1ldGFkYXRhIGZpbHRlclxub2JzX3ZhbHVlX2ZpbHRlciA8LSBcImRhdGFzZXRfaWQgPT0gJ2U1MjMzYTk0LTllNDMtNDE4Yy04MjA5LTZmMTQwMGMzMTUzMCcgJiB0aXNzdWVfZ2VuZXJhbCA9PSAnc3RvbWFjaCcgJiBkaXNlYXNlICVpbiUgYygnZ2FzdHJpYyBpbnRlc3RpbmFsIG1ldGFwbGFzaWEnLCAnZ2FzdHJpdGlzJywgJ25vcm1hbCcpICYgY2VsbF90eXBlID09ICdtYWNyb3BoYWdlJ1wiXG5cbiMgUmV0cmlldmUgbm9ybWFsaXplZCBSTkEgZXhwcmVzc2lvbiBkYXRhIGFzIGEgU2V1cmF0IG9iamVjdCBhbmQgZmlsdGVyIGZvciBkZXNpcmVkIG9ic2VydmF0aW9uc1xuc2V1cmF0X29iaiA8LSBjZWxseGdlbmUuY2Vuc3VzOjpnZXRfc2V1cmF0KFxuICBjZW5zdXM9Y2Vuc3VzLCBvcmdhbmlzbSA9IFwiaG9tb19zYXBpZW5zXCIsIFxuICBvYnNfdmFsdWVfZmlsdGVyID0gb2JzX3ZhbHVlX2ZpbHRlciwgICMgRmlsdGVyaW5nIGJhc2VkIG9uIGNlbGwgbWV0YWRhdGFcbiAgdmFyX3ZhbHVlX2ZpbHRlciA9IE5VTEwsICAjIEZpbHRlcmluZyBiYXNlZCBvbiBzZWxlY3RlZCBnZW5lcywgd2Ugd2lsbCB0YWtlIGFsbCBnZW5lcyB0aGF0IHdlcmUgbWVhc3VyZWQgZm9yIHRoZSBjZWxscyBjaG9zZW5cbiAgWF9sYXllcnMgPSBjKGNvdW50cyA9IFwibm9ybWFsaXplZFwiKSwgICMgUmV0cmlldmUgbm9ybWFsaXplZCBjb3VudHMgZm9yIGVhY2ggdmFyaWFibGVcbiAgb2JzX2NvbHVtbl9uYW1lcyA9IGMoXCJjZWxsX3R5cGVcIiwgXCJ0aXNzdWVfZ2VuZXJhbFwiLCBcInRpc3N1ZVwiLCBcImRpc2Vhc2VcIiwgXCJkb25vcl9pZFwiKSkgICMgSW5jbHVkZSByZWxldmFudCBtZXRhZGF0YVxuXG4jIFByaW50IHRoZSBTZXVyYXQgb2JqZWN0IHN1bW1hcnlcbnByaW50KHNldXJhdF9vYmopXG5gYGAifQ== -->
+
+```r
+# Use Census API to Query desired data as a Seurat Object
+library(cellxgene.census)
+library(dplyr)
+library(Seurat)
+
+# Open the Census
+census <- open_soma(census_version = \"2025-01-30\")
+
+# --------- Dataset ---------
+# Determine the appropriate dataset ID
+datasets_df <- census$get(\"census_info\")$get(\"datasets\")$read()$concat() %>% as.data.frame()
+# Inspect the dataframe to find the desired dataset ID
+#	UMAP of Cancer Data integration: '7bb64315-9e5a-41b9-9235-59acf9642a3e' 
+# UMAP of all data: 'e5233a94-9e43-418c-8209-6f1400c31530'
+
+# --------- Metadata ---------
+
+# Determine the appropriate dataset ID
+#datasets_df <- census$get(\"census_info\")$get(\"datasets\")$read()$concat() %>% as.data.frame()
+
+# Inspect the column names so you know what to filter on:
+#names(datasets_df)  # should show you 'dataset_id', 'title', 'citation', etc.
+# \"soma_joinid == 1428
+
+# Access the cell metadata (obs) for Homo sapiens
+cell_metadata <- census$get(\"census_data\")$get(\"homo_sapiens\")$obs
+
+# Read the filtered cell metadata
+cell_metadata <- cell_metadata$read(
+  value_filter = \"dataset_id == 'e5233a94-9e43-418c-8209-6f1400c31530' & tissue_general == 'stomach' & disease %in% c('gastric intestinal metaplasia','gastritis', 'normal') & cell_type == 'macrophage'\",
+  column_names = c(\"dataset_id\", \"cell_type\", \"tissue_general\", \"tissue\", \"disease\", \"donor_id\"))$concat()
+
+# Convert to R tibble (dataframe)
+cell_metadata <-  as.data.frame(cell_metadata)
+
+# --------- RNA-seq data ---------
+
+#Query the RNA-seq data from census
+
+# Define cell metadata filter
+obs_value_filter <- \"dataset_id == 'e5233a94-9e43-418c-8209-6f1400c31530' & tissue_general == 'stomach' & disease %in% c('gastric intestinal metaplasia', 'gastritis', 'normal') & cell_type == 'macrophage'\"
+
+# Retrieve normalized RNA expression data as a Seurat object and filter for desired observations
+seurat_obj <- cellxgene.census::get_seurat(
+  census=census, organism = \"homo_sapiens\", 
+  obs_value_filter = obs_value_filter,  # Filtering based on cell metadata
+  var_value_filter = NULL,  # Filtering based on selected genes, we will take all genes that were measured for the cells chosen
+  X_layers = c(counts = \"normalized\"),  # Retrieve normalized counts for each variable
+  obs_column_names = c(\"cell_type\", \"tissue_general\", \"tissue\", \"disease\", \"donor_id\"))  # Include relevant metadata
+
+# Print the Seurat object summary
+print(seurat_obj)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# Use Census API to Query desired data as a Seurat Object
+library(cellxgene.census)
+library(dplyr)
+library(Seurat)
+
+# Open the Census
+census <- open_soma(census_version = \"2025-01-30\")
+
+# --------- Dataset ---------
+# Determine the appropriate dataset ID
+datasets_df <- census$get(\"census_info\")$get(\"datasets\")$read()$concat() %>% as.data.frame()
+# Inspect the dataframe to find the desired dataset ID
+#	UMAP of Cancer Data integration: '7bb64315-9e5a-41b9-9235-59acf9642a3e' 
+# UMAP of all data: 'e5233a94-9e43-418c-8209-6f1400c31530'
+
+# --------- Metadata ---------
+
+# Determine the appropriate dataset ID
+#datasets_df <- census$get(\"census_info\")$get(\"datasets\")$read()$concat() %>% as.data.frame()
+
+# Inspect the column names so you know what to filter on:
+#names(datasets_df)  # should show you 'dataset_id', 'title', 'citation', etc.
+# \"soma_joinid == 1428
+
+# Access the cell metadata (obs) for Homo sapiens
+cell_metadata <- census$get(\"census_data\")$get(\"homo_sapiens\")$obs
+
+# Read the filtered cell metadata
+cell_metadata <- cell_metadata$read(
+  value_filter = \"dataset_id == 'e5233a94-9e43-418c-8209-6f1400c31530' & tissue_general == 'stomach' & disease %in% c('gastric intestinal metaplasia','gastritis', 'normal') & cell_type == 'macrophage'\",
+  column_names = c(\"dataset_id\", \"cell_type\", \"tissue_general\", \"tissue\", \"disease\", \"donor_id\"))$concat()
+
+# Convert to R tibble (dataframe)
+cell_metadata <-  as.data.frame(cell_metadata)
+
+# --------- RNA-seq data ---------
+
+#Query the RNA-seq data from census
+
+# Define cell metadata filter
+obs_value_filter <- \"dataset_id == 'e5233a94-9e43-418c-8209-6f1400c31530' & tissue_general == 'stomach' & disease %in% c('gastric intestinal metaplasia', 'gastritis', 'normal') & cell_type == 'macrophage'\"
+
+# Retrieve normalized RNA expression data as a Seurat object and filter for desired observations
+seurat_obj <- cellxgene.census::get_seurat(
+  census=census, organism = \"homo_sapiens\", 
+  obs_value_filter = obs_value_filter,  # Filtering based on cell metadata
+  var_value_filter = NULL,  # Filtering based on selected genes, we will take all genes that were measured for the cells chosen
+  X_layers = c(counts = \"normalized\"),  # Retrieve normalized counts for each variable
+  obs_column_names = c(\"cell_type\", \"tissue_general\", \"tissue\", \"disease\", \"donor_id\"))  # Include relevant metadata
+
+# Print the Seurat object summary
+print(seurat_obj)
+```"
+"1","An object of class Seurat 
+61888 features across 594 samples within 1 assay 
+Active assay: RNA (61888 features, 0 variable features)
+ 2 layers present: counts, data
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY2Vuc3VzJGNsb3NlKClcblxuYGBgIn0= -->
+
+```r
+census$close()
+
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+census$close()
+
+```"

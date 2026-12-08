@@ -1,0 +1,5 @@
+"0",""
+"0","#TAM Enrichment (disease vs. normal)"
+"0","TAM_de <- de_disease_vs_normal[rownames(de_disease_vs_normal) %in% tam_genes, ]"
+"0","TAM_de$signif <- TAM_de$p_val < 0.01"
+"0","TAM_de"

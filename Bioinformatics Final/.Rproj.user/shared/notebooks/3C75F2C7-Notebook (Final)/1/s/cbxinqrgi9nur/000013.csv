@@ -1,0 +1,7 @@
+"0","V <-VlnPlot("
+"0","  object    = seurat_all,"
+"0","  features  = tam_genes,"
+"0","  group.by  = ""disease"",   # your active identities"
+"0","  pt.size   = 0.01,           # hide individual points"
+"0",") "
+"0","V"

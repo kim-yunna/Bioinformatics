@@ -1,0 +1,5 @@
+"0",""
+"0","#M1 Enrichment (gastritis vs. normal)"
+"0","M1_de_GvN <- de_gastritis_vs_normal[rownames(de_gastritis_vs_normal) %in% m1_genes, ]"
+"0","M1_de_GvN$signif <- M1_de_GvN$p_val < 0.01"
+"0","M1_de_GvN"

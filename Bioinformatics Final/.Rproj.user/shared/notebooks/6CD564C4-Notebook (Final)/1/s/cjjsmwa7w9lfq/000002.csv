@@ -1,0 +1,237 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBSZXBsYWNlIEVuc2VtYmwgSURzIHdpdGggZ2VuZSBzeW1ib2xzIGZvciByZWFkYWJpbGl0eVxubGlicmFyeShiaW9tYVJ0KVxuXG4jIENvbm5lY3QgdG8gdGhlIEVuc2VtYmwgQmlvTWFydCBkYXRhYmFzZSBcbmVuc2VtYmwgPC0gdXNlTWFydChcImVuc2VtYmxcIiwgZGF0YXNldCA9IFwiaHNhcGllbnNfZ2VuZV9lbnNlbWJsXCIpXG4jIEV4dHJhY3QgRW5zZW1ibCBJRHMgZnJvbSBQQ0EgcmVzdWx0c1xuZW5zZW1ibF9pZHMgPC0gcm93bmFtZXMoc2V1cmF0X29iailcblxuIyBRdWVyeSBCaW9NYXJ0IHRvIHJldHJpZXZlIEdlbmUgU3ltYm9sc1xuZ2VuZV9jb252ZXJzaW9uIDwtIGdldEJNKFxuICAgIGF0dHJpYnV0ZXMgPSBjKFwiZW5zZW1ibF9nZW5lX2lkXCIsIFwiaGduY19zeW1ib2xcIiksXG4gICAgZmlsdGVycyA9IFwiZW5zZW1ibF9nZW5lX2lkXCIsXG4gICAgdmFsdWVzID0gZW5zZW1ibF9pZHMsXG4gICAgbWFydCA9IGVuc2VtYmxcbilcbiMgRW5zdXJlIG5vIG1pc3NpbmcgdmFsdWVzIGFuZCByZW1vdmUgZHVwbGljYXRlc1xuZ2VuZV9jb252ZXJzaW9uIDwtIGdlbmVfY29udmVyc2lvbltnZW5lX2NvbnZlcnNpb24kaGduY19zeW1ib2wgIT0gXCJcIiAmICFkdXBsaWNhdGVkKGdlbmVfY29udmVyc2lvbiRlbnNlbWJsX2dlbmVfaWQpLCBdXG5yb3duYW1lcyhnZW5lX2NvbnZlcnNpb24pIDwtIGdlbmVfY29udmVyc2lvbiRlbnNlbWJsX2dlbmVfaWRcblxuIyBFbnN1cmUgb25seSBtYXRjaGluZyBFbnNlbWJsIElEcyBhcmUgdXNlZFxuY29tbW9uX2Vuc2VtYmxfaWRzIDwtIGludGVyc2VjdChyb3duYW1lcyhzZXVyYXRfb2JqKSwgZ2VuZV9jb252ZXJzaW9uJGVuc2VtYmxfZ2VuZV9pZClcblxuIyBTdWJzZXQgZ2VuZV9jb252ZXJzaW9uIHRvIG9ubHkgY29udGFpbiBtYXRjaGluZyBJRHNcbmdlbmVfY29udmVyc2lvbl9maWx0ZXJlZCA8LSBnZW5lX2NvbnZlcnNpb25bZ2VuZV9jb252ZXJzaW9uJGVuc2VtYmxfZ2VuZV9pZCAlaW4lIGNvbW1vbl9lbnNlbWJsX2lkcywgXVxuXG4jIFNldCBFbnNlbWJsIElEcyBhcyByb3duYW1lcyBmb3IgZWFzaWVyIG1lcmdpbmdcbnJvd25hbWVzKGdlbmVfY29udmVyc2lvbl9maWx0ZXJlZCkgPC0gZ2VuZV9jb252ZXJzaW9uX2ZpbHRlcmVkJGVuc2VtYmxfZ2VuZV9pZFxuXG4jIEV4dHJhY3QgY3VycmVudCByb3cgbmFtZXMgKEVuc2VtYmwgSURzKSBpbiBTZXVyYXQgb2JqZWN0XG5lbnNlbWJsX2lkcyA8LSByb3duYW1lcyhzZXVyYXRfb2JqKVxuXG4jIFJlcGxhY2UgRW5zZW1ibCBJRHMgd2l0aCBHZW5lIFN5bWJvbHMgd2hlcmUgYXZhaWxhYmxlXG5uZXdfZ2VuZV9uYW1lcyA8LSBnZW5lX2NvbnZlcnNpb25fZmlsdGVyZWRbZW5zZW1ibF9pZHMsIFwiaGduY19zeW1ib2xcIl1cblxuIyBLZWVwIG9yaWdpbmFsIEVuc2VtYmwgSUQgd2hlcmUgbm8gc3ltYm9sIGlzIGZvdW5kXG5uZXdfZ2VuZV9uYW1lc1tpcy5uYShuZXdfZ2VuZV9uYW1lcyldIDwtIGVuc2VtYmxfaWRzW2lzLm5hKG5ld19nZW5lX25hbWVzKV1cblxuIyBFeHRyYWN0IHJhdyBjb3VudHMgYW5kIHVwZGF0ZSByb3duYW1lc1xuY291bnRzX21hdHJpeCA8LSBHZXRBc3NheURhdGEoc2V1cmF0X29iaiwgbGF5ZXIgPSBcImNvdW50c1wiKVxucm93bmFtZXMoY291bnRzX21hdHJpeCkgPC0gbmV3X2dlbmVfbmFtZXMgICMgQXBwbHkgdGhlIG5ldyBuYW1lcyBoZXJlXG5cbiMgQ3JlYXRlIGEgbmV3IFNldXJhdCBvYmplY3Qgd2l0aCB1cGRhdGVkIGdlbmUgbmFtZXNcbnNldXJhdF9hbGwgPC0gQ3JlYXRlU2V1cmF0T2JqZWN0KGNvdW50cyA9IGNvdW50c19tYXRyaXgsIG1ldGEuZGF0YSA9IHNldXJhdF9vYmpAbWV0YS5kYXRhKVxuYGBgIn0= -->
+
+```r
+# Replace Ensembl IDs with gene symbols for readability
+library(biomaRt)
+
+# Connect to the Ensembl BioMart database 
+ensembl <- useMart(\"ensembl\", dataset = \"hsapiens_gene_ensembl\")
+# Extract Ensembl IDs from PCA results
+ensembl_ids <- rownames(seurat_obj)
+
+# Query BioMart to retrieve Gene Symbols
+gene_conversion <- getBM(
+    attributes = c(\"ensembl_gene_id\", \"hgnc_symbol\"),
+    filters = \"ensembl_gene_id\",
+    values = ensembl_ids,
+    mart = ensembl
+)
+# Ensure no missing values and remove duplicates
+gene_conversion <- gene_conversion[gene_conversion$hgnc_symbol != \"\" & !duplicated(gene_conversion$ensembl_gene_id), ]
+rownames(gene_conversion) <- gene_conversion$ensembl_gene_id
+
+# Ensure only matching Ensembl IDs are used
+common_ensembl_ids <- intersect(rownames(seurat_obj), gene_conversion$ensembl_gene_id)
+
+# Subset gene_conversion to only contain matching IDs
+gene_conversion_filtered <- gene_conversion[gene_conversion$ensembl_gene_id %in% common_ensembl_ids, ]
+
+# Set Ensembl IDs as rownames for easier merging
+rownames(gene_conversion_filtered) <- gene_conversion_filtered$ensembl_gene_id
+
+# Extract current row names (Ensembl IDs) in Seurat object
+ensembl_ids <- rownames(seurat_obj)
+
+# Replace Ensembl IDs with Gene Symbols where available
+new_gene_names <- gene_conversion_filtered[ensembl_ids, \"hgnc_symbol\"]
+
+# Keep original Ensembl ID where no symbol is found
+new_gene_names[is.na(new_gene_names)] <- ensembl_ids[is.na(new_gene_names)]
+
+# Extract raw counts and update rownames
+counts_matrix <- GetAssayData(seurat_obj, layer = \"counts\")
+rownames(counts_matrix) <- new_gene_names  # Apply the new names here
+
+# Create a new Seurat object with updated gene names
+seurat_all <- CreateSeuratObject(counts = counts_matrix, meta.data = seurat_obj@meta.data)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# Replace Ensembl IDs with gene symbols for readability
+library(biomaRt)
+
+# Connect to the Ensembl BioMart database 
+ensembl <- useMart(\"ensembl\", dataset = \"hsapiens_gene_ensembl\")
+# Extract Ensembl IDs from PCA results
+ensembl_ids <- rownames(seurat_obj)
+
+# Query BioMart to retrieve Gene Symbols
+gene_conversion <- getBM(
+    attributes = c(\"ensembl_gene_id\", \"hgnc_symbol\"),
+    filters = \"ensembl_gene_id\",
+    values = ensembl_ids,
+    mart = ensembl
+)
+# Ensure no missing values and remove duplicates
+gene_conversion <- gene_conversion[gene_conversion$hgnc_symbol != \"\" & !duplicated(gene_conversion$ensembl_gene_id), ]
+rownames(gene_conversion) <- gene_conversion$ensembl_gene_id
+
+# Ensure only matching Ensembl IDs are used
+common_ensembl_ids <- intersect(rownames(seurat_obj), gene_conversion$ensembl_gene_id)
+
+# Subset gene_conversion to only contain matching IDs
+gene_conversion_filtered <- gene_conversion[gene_conversion$ensembl_gene_id %in% common_ensembl_ids, ]
+
+# Set Ensembl IDs as rownames for easier merging
+rownames(gene_conversion_filtered) <- gene_conversion_filtered$ensembl_gene_id
+
+# Extract current row names (Ensembl IDs) in Seurat object
+ensembl_ids <- rownames(seurat_obj)
+
+# Replace Ensembl IDs with Gene Symbols where available
+new_gene_names <- gene_conversion_filtered[ensembl_ids, \"hgnc_symbol\"]
+
+# Keep original Ensembl ID where no symbol is found
+new_gene_names[is.na(new_gene_names)] <- ensembl_ids[is.na(new_gene_names)]
+
+# Extract raw counts and update rownames
+counts_matrix <- GetAssayData(seurat_obj, layer = \"counts\")
+rownames(counts_matrix) <- new_gene_names  # Apply the new names here
+
+# Create a new Seurat object with updated gene names
+seurat_all <- CreateSeuratObject(counts = counts_matrix, meta.data = seurat_obj@meta.data)
+```"
+"1","Warning: Non-unique features (rownames) present in the input matrix, making unique
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucm93bmFtZXMoc2V1cmF0X2FsbCkgXG5gYGAifQ== -->
+
+```r
+rownames(seurat_all) 
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+rownames(seurat_all) 
+```"
+"1","   [1] \"NOC2L\"           \"ENSG00000272512\" \"HES4\"            \"ISG15\"           \"AGRN\"            \"C1orf159\"        \"TNFRSF18\"        \"TNFRSF4\"        
+   [9] \"SDF4\"            \"B3GALT6\"         \"UBE2J2\"          \"ACAP3\"           \"PUSL1\"           \"INTS11\"          \"CPTP\"            \"DVL1\"           
+  [17] \"AURKAIP1\"        \"CCNL2\"           \"MRPL20\"          \"ATAD3A\"          \"SSU72\"           \"SSU72-AS1\"       \"FNDC10\"          \"ENSG00000272106\"
+  [25] \"MIB2\"            \"CDK11B\"          \"SLC35E2B\"        \"CDK11A\"          \"NADK\"            \"GNB1\"            \"PRKCZ\"           \"FAAP20\"         
+  [33] \"SKI\"             \"RER1\"            \"PEX10\"           \"PANK4\"           \"ENSG00000272449\" \"TNFRSF14-AS1\"    \"TNFRSF14\"        \"PRXL2B\"         
+  [41] \"PRDM16\"          \"TPRG1L\"          \"WRAP73\"          \"SMIM1\"           \"LRRC47\"          \"CEP104\"          \"DFFB\"            \"C1orf174\"       
+  [49] \"NPHP4\"           \"KCNAB2\"          \"RPL22\"           \"ICMT\"            \"ACOT7\"           \"TNFRSF25\"        \"PLEKHG5\"         \"NOL9\"           
+  [57] \"ZBTB48\"          \"KLHL21\"          \"PHF13\"           \"THAP3\"           \"DNAJC11\"         \"CAMTA1\"          \"VAMP3\"           \"PER3\"           
+  [65] \"PARK7\"           \"ERRFI1\"          \"RERE\"            \"ENO1\"            \"GPR157\"          \"MIR34AHG\"        \"H6PD\"            \"SPSB1\"          
+  [73] \"SLC25A33\"        \"PIK3CD\"          \"CLSTN1\"          \"CTNNBIP1\"        \"LZIC\"            \"NMNAT1\"          \"RBP7\"            \"UBE4B\"          
+  [81] \"KIF1B\"           \"PGD\"             \"CENPS\"           \"DFFA\"            \"PEX14\"           \"CASZ1\"           \"TARDBP\"          \"SRM\"            
+  [89] \"EXOSC10\"         \"MTOR\"            \"UBIAD1\"          \"FBXO44\"          \"FBXO6\"           \"MAD2L2\"          \"AGTRAP\"          \"MTHFR\"          
+  [97] \"CLCN6\"           \"KIAA2013\"        \"PLOD1\"           \"MFN2\"            \"MIIP\"            \"TNFRSF1B\"        \"VPS13D\"          \"DHRS3\"          
+ [105] \"PDPN\"            \"PRDM2\"           \"TMEM51\"          \"FHAD1\"           \"EFHD2\"           \"CASP9\"           \"DNAJC16\"         \"DDI2\"           
+ [113] \"PLEKHM2\"         \"FBLIM1\"          \"SPEN-AS1\"        \"SPEN\"            \"ZBTB17\"          \"EPHA2\"           \"FBXO42\"          \"SZRD1\"          
+ [121] \"NECAP2\"          \"NBPF1\"           \"ENSG00000238142\" \"ATP13A2\"         \"SDHB\"            \"PADI2\"           \"RCC2\"            \"ARHGEF10L\"      
+ [129] \"IGSF21\"          \"IFFO2\"           \"UBR4\"            \"EMC1\"            \"MRTO4\"           \"AKR7A3\"          \"AKR7A2\"          \"SLC66A1\"        
+ [137] \"CAPZB\"           \"MICOS10\"         \"NBL1\"            \"TMCO4\"           \"OTUD3\"           \"CAMK2N1\"         \"MUL1\"            \"PINK1\"          
+ [145] \"DDOST\"           \"KIF17\"           \"HP1BP3\"          \"EIF4G3\"          \"ECE1\"            \"USP48\"           \"HSPG2\"           \"CDC42\"          
+ [153] \"ZBTB40\"          \"C1QA\"            \"C1QC\"            \"C1QB\"            \"EPHB2\"           \"KDM1A\"           \"LUZP1\"           \"HNRNPR\"         
+ [161] \"ZNF436\"          \"TCEA3\"           \"ID3\"             \"RPL11\"           \"ELOA\"            \"PITHD1\"          \"LYPLA2\"          \"GALE\"           
+ [169] \"HMGCL\"           \"FUCA1\"           \"PNRC2\"           \"SRSF10\"          \"STPG1\"           \"NIPAL3\"          \"RCAN3\"           \"SRRM1\"          
+ [177] \"CLIC4\"           \"RUNX3\"           \"SYF2\"            \"RSRP1\"           \"TMEM50A\"         \"MACO1\"           \"LDLRAP1\"         \"MAN1C1\"         
+ [185] \"SELENON\"         \"MTFR1L\"          \"PAQR7\"           \"STMN1\"           \"PAFAH2\"          \"PDIK1L\"          \"ZNF593\"          \"CEP85\"          
+ [193] \"SH3BGRL3\"        \"UBXN11\"          \"CD52\"            \"DHDDS\"           \"HMGN2\"           \"RPS6KA1\"         \"ARID1A\"          \"PIGV\"           
+ [201] \"ZDHHC18\"         \"SFN\"             \"GPN2\"            \"GPATCH3\"         \"NUDC\"            \"TRNP1\"           \"SLC9A1\"          \"WDTC1\"          
+ [209] \"TMEM222\"         \"SYTL1\"           \"MAP3K6\"          \"WASF2\"           \"AHDC1\"           \"FGR\"             \"IFI6\"            \"FAM76A\"         
+ [217] \"STX12\"           \"PPP1R8\"          \"THEMIS2\"         \"RPA2\"            \"XKR8\"            \"EYA3\"            \"PTAFR\"           \"DNAJC8\"         
+ [225] \"ATP5IF1\"         \"ENSG00000270605\" \"MED18\"           \"PHACTR4\"         \"RCC1\"            \"TRNAU1AP\"        \"SNHG12\"          \"TAF12\"          
+ [233] \"RAB42\"           \"GMEB1\"           \"YTHDF2\"          \"EPB41\"           \"SRSF4\"           \"MECR\"            \"LAPTM5\"          \"SDC3\"           
+ [241] \"PUM1\"            \"SNRNP40\"         \"ZCCHC17\"         \"FABP3\"           \"SERINC2\"         \"TINAGL1\"         \"PEF1\"            \"PTP4A2\"         
+ [249] \"KHDRBS1\"         \"TMEM39B\"         \"KPNA6\"           \"TXLNA\"           \"CCDC28B\"         \"TMEM234\"         \"EIF3I\"           \"LCK\"            
+ [257] \"HDAC1\"           \"MARCKSL1\"        \"FAM229A\"         \"BSDC1\"           \"ZBTB8A\"          \"ZBTB8OS\"         \"RBBP4\"           \"SYNC\"           
+ [265] \"NHSL3\"           \"YARS1\"           \"S100PBP\"         \"TMEM54\"          \"RNF19B\"          \"AK2\"             \"ZNF362\"          \"PHC2\"           
+ [273] \"SMIM12\"          \"ZMYM6\"           \"ZMYM1\"           \"SFPQ\"            \"ZMYM4\"           \"KIAA0319L\"       \"PSMB2\"           \"C1orf216\"       
+ [281] \"CLSPN\"           \"AGO4\"            \"AGO1\"            \"AGO3\"            \"ADPRS\"           \"COL8A2\"          \"TRAPPC3\"         \"MAP7D1\"         
+ [289] \"THRAP3\"          \"SH3D21\"          \"EVA1B\"           \"STK40\"           \"LSM10\"           \"MRPS15\"          \"CSF3R\"           \"ZC3H12A\"        
+ [297] \"MEAF6\"           \"SNIP1\"           \"GNL2\"            \"AIRIM\"           \"CDCA8\"           \"YRDC\"            \"C1orf122\"        \"MTF1\"           
+ [305] \"INPP5B\"          \"SF3A3\"           \"FHL3\"            \"UTP11\"           \"RRAGC\"           \"MYCBP\"           \"RHBDL2\"          \"AKIRIN1\"        
+ [313] \"NDUFS5\"          \"MACF1\"           \"PABPC4\"          \"PPIE\"            \"TRIT1\"           \"MFSD2A\"          \"CAP1\"            \"PPT1\"           
+ [321] \"RLF\"             \"ZMPSTE24\"        \"COL9A2\"          \"SMAP2\"           \"ZNF684\"          \"NFYC\"            \"CITED4\"          \"CTPS1\"          
+ [329] \"SCMH1\"           \"HIVEP3\"          \"FOXJ3\"           \"PPCS\"            \"CCDC30\"          \"PPIH\"            \"YBX1\"            \"P3H1\"           
+ [337] \"C1orf50\"         \"SVBP\"            \"ERMAP\"           \"ZNF691\"          \"SLC2A1\"          \"EBNA1BP2\"        \"TMEM125\"         \"C1orf210\"       
+ [345] \"ELOVL1\"          \"MED8\"            \"SZT2\"            \"HYI\"             \"PTPRF\"           \"KDM4A\"           \"ST3GAL3\"         \"IPO13\"          
+ [353] \"DPH2\"            \"ATP6V0B\"         \"B4GALT2\"         \"DMAP1\"           \"ERI3\"            \"RNF220\"          \"TMEM53\"          \"KIF2C\"          
+ [361] \"RPS8\"            \"PLK3\"            \"BTBD19\"          \"EIF2B3\"          \"HECTD3\"          \"UROD\"            \"MUTYH\"           \"TOE1\"           
+ [369] \"PRDX1\"           \"AKR1A1\"          \"NASP\"            \"GPBP1L1\"         \"TMEM69\"          \"MAST2\"           \"PIK3R3\"          \"TSPAN1\"         
+ [377] \"POMGNT1\"         \"LRRC41\"          \"UQCRH\"           \"NSUN4\"           \"MKNK1\"           \"MOB3C\"           \"ATPAF1\"          \"EFCAB14\"        
+ [385] \"CMPK1\"           \"SPATA6\"          \"ELAVL4\"          \"FAF1\"            \"CDKN2C\"          \"RNF11\"           \"EPS15\"           \"OSBPL9\"         
+ [393] \"NRDC\"            \"TXNDC12\"         \"KTI12\"           \"BTF3L4\"          \"CC2D1B\"          \"PRPF38A\"         \"TUT4\"            \"GPX7\"           
+ [401] \"SHISAL2A\"        \"COA7\"            \"ZYG11B\"          \"ECHDC2\"          \"SCP2\"            \"CPT2\"            \"CZIB\"            \"MAGOH\"          
+ [409] \"LRP8\"            \"NDC1\"            \"YIPF1\"           \"IFT25\"           \"LRRC42\"          \"TMEM59\"          \"TCEANC2\"         \"MRPL37\"         
+ [417] \"SSBP3\"           \"ACOT11\"          \"TTC4\"            \"DHCR24\"          \"USP24\"           \"PLPP3\"           \"OMA1\"            \"TACSTD2\"        
+ [425] \"MYSM1\"           \"JUN\"             \"FGGY\"            \"NFIA\"            \"TM2D1\"           \"PATJ\"            \"USP1\"            \"DOCK7\"          
+ [433] \"ATG4C\"           \"ALG6\"            \"ITGB3BP\"         \"PGM1\"            \"JAK1\"            \"LEPROT\"          \"LEPR\"            \"PDE4B\"          
+ [441] \"MIER1\"           \"SERBP1\"          \"GADD45A\"         \"GNG12\"           \"WLS\"             \"LRRC40\"          \"SRSF11\"          \"ANKRD13C\"       
+ [449] \"ZRANB2\"          \"FPGT\"            \"CRYZ\"            \"TYW3\"            \"ACADM\"           \"RABGGTB\"         \"PIGK\"            \"ZZZ3\"           
+ [457] \"USP33\"           \"MIGA1\"           \"FUBP1\"           \"DNAJB4\"          \"GIPC2\"           \"ENSG00000273338\" \"IFI44L\"          \"IFI44\"          
+ [465] \"PRKACB\"          \"RPF1\"            \"GNG5\"            \"CTBS\"            \"SSX2IP\"          \"C1orf52\"         \"BCL10\"           \"DDAH1\"          
+ [473] \"CCN1\"            \"ZNHIT6\"          \"ODF2L\"           \"SH3GLB1\"         \"SELENOF\"         \"HS2ST1\"          \"LMO4\"            \"PKN2\"           
+ [481] \"GTF2B\"           \"KYAT3\"           \"RBMXL1\"          \"GBP3\"            \"GBP1\"            \"GBP2\"            \"GBP4\"            \"GBP5\"           
+ [489] \"LRRC8B\"          \"LRRC8C-DT\"       \"LRRC8C\"          \"LRRC8D\"          \"ZNF326\"          \"ZNF644\"          \"BTBD8\"           \"GLMN\"           
+ [497] \"RPAP2\"           \"EVI5\"            \"RPL5\"            \"DIPK1A\"          \"MTF2\"            \"TMED5\"           \"CCDC18\"          \"DR1\"            
+ [505] \"FNBP1L\"          \"BCAR3\"           \"DNTTIP2\"         \"GCLM\"            \"ARHGAP29\"        \"ABCD3\"           \"F3\"              \"CNN3\"           
+ [513] \"ALG14\"           \"PTBP2\"           \"DPYD\"            \"SNX7\"            \"AGL\"             \"SLC35A3\"         \"MFSD14A\"         \"TRMT13\"         
+ [521] \"DBT\"             \"RTCA\"            \"CDC14A\"          \"VCAM1\"           \"EXTL2\"           \"SLC30A7\"         \"DPH5\"            \"DPH5-DT\"        
+ [529] \"RNPC3\"           \"PRMT6\"           \"VAV3\"            \"SLC25A24\"        \"EEIG2\"           \"HENMT1\"          \"PRPF38B\"         \"STXBP3\"         
+ [537] \"GPSM2\"           \"CLCC1\"           \"WDR47\"           \"TAF13\"           \"TMEM167B\"        \"SARS1\"           \"SORT1\"           \"PSMA5\"          
+ [545] \"CYB561D1\"        \"GNAI3\"           \"AMPD2\"           \"GSTM4\"           \"GSTM1\"           \"GSTM3\"           \"CSF1\"            \"AHCYL1\"         
+ [553] \"STRIP1\"          \"RBM15\"           \"LAMTOR5\"         \"CD53\"            \"LRIF1\"           \"DRAM2\"           \"CEPT1\"           \"DENND2D\"        
+ [561] \"WDR77\"           \"ATP5PB\"          \"C1orf162\"        \"TMIGD3\"          \"ADORA3\"          \"RAP1A\"           \"DDX20\"           \"CTTNBP2NL\"      
+ [569] \"WNT2B\"           \"ST7L\"            \"CAPZA1\"          \"MOV10\"           \"RHOC\"            \"PPM1J\"           \"SLC16A1\"         \"SLC16A1-AS1\"    
+ [577] \"LRIG2\"           \"PHTF1\"           \"RSBN1\"           \"PTPN22\"          \"AP4B1\"           \"DCLRE1B\"         \"HIPK1-AS1\"       \"HIPK1\"          
+ [585] \"OLFML3\"          \"TRIM33\"          \"BCAS2\"           \"NRAS\"            \"CSDE1\"           \"SIKE1\"           \"VANGL1\"          \"SLC22A15\"       
+ [593] \"ATP1A1\"          \"CD58\"            \"CD2\"             \"PTGFRN\"          \"TTF2\"            \"MAN1A2\"          \"TENT5C\"          \"GDAP2\"          
+ [601] \"WDR3\"            \"WARS2\"           \"HMGCS2\"          \"NOTCH2\"          \"SEC22B\"          \"LINC00623\"       \"FCGR1BP\"         \"SRGAP2C\"        
+ [609] \"LINC02802\"       \"NBPF15\"          \"SRGAP2B\"         \"ENSG00000276216\" \"GPR89A\"          \"CD160\"           \"RNF115\"          \"POLR3C\"         
+ [617] \"PIAS3\"           \"PEX11B\"          \"RBM8A\"           \"LIX1L\"           \"POLR3GL\"         \"TXNIP\"           \"NOTCH2NLA\"       \"NBPF12\"         
+ [625] \"PRKAB2\"          \"ENSG00000237188\" \"FMO5\"            \"CHD1L\"           \"ACP6\"            \"NBPF11\"          \"NBPF14\"          \"PDE4DIP\"        
+ [633] \"NBPF9\"           \"ENSG00000274265\" \"NBPF19\"          \"FCGR1A\"          \"H2BC18\"          \"H2AC20\"          \"BOLA1\"           \"SF3B4\"          
+ [641] \"MTMR11\"          \"VPS45\"           \"PLEKHO1\"         \"ANP32E\"          \"APH1A\"           \"C1orf54\"         \"MRPS21\"          \"PRPF3\"          
+ [649] \"RPRD2\"           \"TARS2\"           \"MCL1\"            \"ENSA\"            \"GOLPH3L\"         \"CTSS\"            \"CTSK\"            \"ARNT\"           
+ [657] \"SETDB1\"          \"CERS2\"           \"MINDY1\"          \"C1orf56\"         \"CDC42SE1\"        \"MLLT11\"          \"GABPB2\"          \"TNFAIP8L2\"      
+ [665] \"SCNM1\"           \"VPS72\"           \"PIP5K1A\"         \"PSMD4\"           \"ZNF687\"          \"PI4KB\"           \"RFX5\"            \"SELENBP1\"       
+ [673] \"PSMB4\"           \"POGZ\"            \"TUFT1\"           \"SNX27\"           \"MRPL9\"           \"OAZ3\"            \"TDRKH\"           \"THEM4\"          
+ [681] \"S100A10\"         \"S100A11\"         \"TCHH\"            \"S100A9\"          \"S100A12\"         \"S100A8\"          \"S100A6\"          \"S100A4\"         
+ [689] \"S100A16\"         \"S100A14\"         \"S100A13\"         \"CHTOP\"           \"SNAPIN\"          \"ILF2\"            \"INTS3\"           \"SLC27A3\"        
+ [697] \"GATAD2B\"         \"DENND4B\"         \"CRTC2\"           \"SLC39A1\"         \"CREB3L4\"         \"JTB\"             \"RAB13\"           \"RPS27\"          
+ [705] \"TPM3\"            \"C1orf43\"         \"UBAP2L\"          \"HAX1\"            \"ATP8B2\"          \"IL6R\"            \"SHE\"             \"UBE2Q1\"         
+ [713] \"ADAR\"            \"PMVK\"            \"PBXIP1\"          \"PYGO2\"           \"SHC1\"            \"CKS1B\"           \"FLAD1\"           \"ZBTB7B\"         
+ [721] \"ADAM15\"          \"EFNA4\"           \"EFNA1\"           \"SLC50A1\"         \"DPM3\"            \"KRTCAP2\"         \"MUC1\"            \"MTX1\"           
+ [729] \"GBA1\"            \"ENTREP3\"         \"SCAMP3\"          \"CLK2\"            \"FDPS\"            \"RUSC1\"           \"ASH1L\"           \"MSTO1\"          
+ [737] \"YY1AP1\"          \"DAP3\"            \"GON4L\"           \"SYT11\"           \"RIT1\"            \"KHDC4\"           \"ARHGEF2\"         \"SSR2\"           
+ [745] \"UBQLN4\"          \"LAMTOR2\"         \"RAB25\"           \"LMNA\"            \"SEMA4A\"          \"SLC25A44\"        \"PMF1\"            \"SMG5\"           
+ [753] \"TMEM79\"          \"GLMP\"            \"CCT3\"            \"MEF2D\"           \"NAXE\"            \"GPATCH4\"         \"ISG20L2\"         \"METTL25B\"       
+ [761] \"MRPL24\"          \"HDGF\"            \"PRCC\"            \"SH2D2A\"          \"ARHGEF11\"        \"ETV3\"            \"CD1D\"            \"CD1C\"           
+ [769] \"MNDA\"            \"IFI16\"           \"FCER1A\"          \"DUSP23\"          \"TAGLN2\"          \"PIGM\"            \"IGSF8\"           \"PEA15\"          
+ [777] \"DCAF8\"           \"PEX19\"           \"COPA\"            \"NCSTN\"           \"SLAMF6\"          \"CD84\"            \"SLAMF1\"          \"CD48\"           
+ [785] \"SLAMF7\"          \"LY9\"             \"CD244\"           \"ITLN1\"           \"F11R\"            \"TSTD1\"           \"USF1\"            \"ARHGAP30\"       
+ [793] \"PFDN2\"           \"NIT1\"            \"DEDD\"            \"UFC1\"            \"USP21\"           \"PPOX\"            \"B4GALT3\"         \"NDUFS2\"         
+ [801] \"FCER1G\"          \"TOMM40L\"         \"SDHC\"            \"FCGR2A\"          \"HSPA6\"           \"FCGR3A\"          \"FCGR2B\"          \"FCRLB\"          
+ [809] \"DUSP12\"          \"ATF6\"            \"OLFML2B\"         \"UHMK1\"           \"UAP1\"            \"HSD17B7\"         \"RGS5\"            \"PBX1\"           
+ [817] \"MGST3\"           \"ALDH9A1\"         \"TMCO1\"           \"UCK2\"            \"POGK\"            \"TADA1\"           \"POU2F1\"          \"CREG1\"          
+ [825] \"RCSD1\"           \"MPZL1\"           \"MPC2\"            \"DCAF6\"           \"TIPRL\"           \"SFT2D2\"          \"XCL2\"            \"DPT\"            
+ [833] \"ATP1B1\"          \"NME7\"            \"BLZF1\"           \"SLC19A2\"         \"SELL\"            \"METTL18\"         \"SCYL3\"           \"KIFAP3\"         
+ [841] \"GORAB\"           \"FMO4\"            \"PRRC2C\"          \"VAMP4\"           \"METTL13\"         \"PIGC\"            \"SUCO\"            \"PRDX6\"          
+ [849] \"KLHL20\"          \"CENPL\"           \"DARS2\"           \"ZBTB37\"          \"RC3H1\"           \"RABGAP1L\"        \"CACYBP\"          \"MRPS14\"         
+ [857] \"KIAA0040\"        \"COP1\"            \"RASAL2\"          \"RALGPS2\"         \"FAM20B\"          \"TOR3A\"           \"ABL2\"            \"SOAT1\"          
+ [865] \"TOR1AIP2\"        \"TOR1AIP1\"        \"ENSG00000260360\" \"CEP350\"          \"QSOX1\"           \"ACBD6\"           \"XPR1\"            \"STX6\"           
+ [873] \"MR1\"             \"IER5\"            \"GLUL\"            \"RNASEL\"          \"RGS16\"           \"NPL\"             \"DHX9\"            \"SMG7\"           
+ [881] \"NCF2\"            \"ARPC5\"           \"RGL1\"            \"TSEN15\"          \"C1orf21\"         \"EDEM3\"           \"NIBAN1\"          \"RNF2\"           
+ [889] \"TRMT1L\"          \"SWT1\"            \"IVNS1ABP\"        \"TPR\"             \"ODR4\"            \"PTGS2\"           \"RGS18\"           \"RGS1\"           
+ [897] \"RGS13\"           \"RGS2\"            \"UCHL5\"           \"RO60\"            \"GLRX2\"           \"CDC73\"           \"CFH\"             \"ZBTB41\"         
+ [905] \"DENND1B\"         \"NEK7\"            \"PTPRC\"           \"MIR181A1HG\"      \"ZNF281\"          \"DDX59\"           \"CAMSAP2\"         \"KIF21B\"         
+ [913] \"TMEM9\"           \"PHLDA3\"          \"CSRP1\"           \"NAV1\"            \"IPO9\"            \"SHISA4\"          \"TIMM17A\"         \"RNPEP\"          
+ [921] \"ELF3\"            \"ARL8A\"           \"PTPN7\"           \"UBE2T\"           \"PPP1R12B\"        \"KDM5B\"           \"PCAT6\"           \"RABIF\"          
+ [929] \"KLHL12\"          \"ADIPOR1\"         \"CYB5R1\"          \"TMEM183A\"        \"BTG2\"            \"ATP2B4\"          \"SNRPE\"           \"PLEKHA6\"        
+ [937] \"PPP1R15B\"        \"PIK3C2B\"         \"MDM4\"            \"RBBP5\"           \"DSTYK\"           \"ELK4\"            \"SLC45A3\"         \"NUCKS1\"         
+ [945] \"RAB29\"           \"SLC41A1\"         \"FAM72A\"          \"SRGAP2\"          \"RASSF5\"          \"EIF2D\"           \"MAPKAPK2\"        \"IL10\"           
+ [953] \"FCMR\"            \"PFKFB2\"          \"YOD1\"            \"CD55\"            \"CR1\"             \"CD46\"            \"MIR29B2CHG\"      \"PLXNA2\"         
+ [961] \"G0S2\"            \"TRAF3IP3\"        \"UTP25\"           \"HHAT\"            \"RCOR3\"           \"TRAF5\"           \"LINC00467\"       \"SLC30A1\"        
+ [969] \"LPGAT1\"          \"INTS7\"           \"PPP2R5A\"         \"PACC1\"           \"NENF\"            \"ENSG00000260805\" \"ATF3\"            \"BATF3\"          
+ [977] \"NSL1\"            \"TATDN3\"          \"FLVCR1\"          \"ANGEL2\"          \"RPS6KC1\"         \"SMYD2\"           \"CENPF\"           \"KCTD3\"          
+ [985] \"GPATCH2\"         \"RRP15\"           \"TGFB2\"           \"LYPLAL1\"         \"EPRS1\"           \"BPNT1\"           \"IARS2\"           \"RAB3GAP2\"       
+ [993] \"HLX\"             \"DUSP10\"          \"TAF1A\"           \"MIA3\"            \"AIDA\"            \"BROX\"            \"DISP1\"           \"TLR5\"           
+ [ reached getOption(\"max.print\") -- omitted 11098 entries ]
+"

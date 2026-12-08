@@ -1,0 +1,31 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuXG4jIEFjdGl2YXRpb24gZW5yaWNobWVudCAoTWV0YXBsYXNpYSB2cy4gR2FzdHJpdGlzKVxuYWN0X2RlX012RyA8LSBkZV9tZXRhX3ZzX2dhc3RyaXRpc1tyb3duYW1lcyhkZV9tZXRhX3ZzX2dhc3RyaXRpcykgJWluJSBhY3RpdmF0aW9uX2dlbmVzLCBdXG5hY3RfZGVfTXZHJHNpZ25pZiA8LSBhY3RfZGVfTXZHJHBfdmFsIDwgMC4wMVxuYWN0X2RlX012R1xuYGBgIn0= -->
+
+```r
+
+# Activation enrichment (Metaplasia vs. Gastritis)
+act_de_MvG <- de_meta_vs_gastritis[rownames(de_meta_vs_gastritis) %in% activation_genes, ]
+act_de_MvG$signif <- act_de_MvG$p_val < 0.01
+act_de_MvG
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+
+# Activation enrichment (Metaplasia vs. Gastritis)
+act_de_MvG <- de_meta_vs_gastritis[rownames(de_meta_vs_gastritis) %in% activation_genes, ]
+act_de_MvG$signif <- act_de_MvG$p_val < 0.01
+act_de_MvG
+```"
+"1","
+<!-- rnb-frame-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbImRhdGEuZnJhbWUiXSwibnJvdyI6OCwibmNvbCI6Niwic3VtbWFyeSI6eyJEZXNjcmlwdGlvbiI6WyJkZiBbOCDDlyA2XSJdfX0sInJkZiI6Ikg0c0lBQUFBQUFBQUF3dHlpVERtaXVCaVlHQmdabUJoWVdKZ1pnVXlHVmhEUTl4MExSZ1lnQUlNREl3TUxBeWNJTG9DcUVnWXlHQURZajRnNXJCZkhpb2pOR25xSS90cnJNRU5wWlpKOWpjMFBIak9lNVhaMzV4OVpQUHFFZ0g3aDNQdkJMejh2OUwrU1hrZ3o0d2RDZll2L21heHpwWGlzWC9GZTYxUmY0OE96Sno5WCsrNFZHWUhyZGovMVhZaTI2UkpHL1ovTFpOKzR2K1JaLzlYejZ5OU85NEY3UC95NUd4YzB1U1kvVjgybDRsd1M1bnMvem9ocWl6eXFNRCtyeE1WdGpaTVBnQjN6NjZIN3V0RXFoN2FIejkzVTZ4ZG04bCtuNmw5emR1SkdmWVhUeDFvRnNxYllYOHBiM3F2LzMxcisycy9ieXRkZUpwZ3Yycit2cklUV3l6dDUyN1M1UXRqa1lTYmN6VEJzZFBjKzdqOUlaQ3d4R1Q3cldCaml1MHZiVkE0TW52cFkvdkx4bUJnZisxbHhaVy9uN2ZacjRYb3Q1OEpCclBnNW54Z0FBTnlhU0FBeFF3SEEwR0FFbEdzZVltNXFjVkFoZ0E0c3FDQ0JmRmxpVGxRRGxkaVdYcDhUbjY2a1pzelhEcTVSTThRbVdNRTVYQ0NOY1lucG1SQkJkaUtNOVB6TXRQUUxPVXN5aS9YUTdhWUF5ckJIT0xuQm1XeU9MdVlHQ0RZRmpBMmE3Qy9jN0F4akJNUTRoNXNoS1RLRE1iMkRISXpRZFpoaE83djVKekVZcGoxTUVHdWxNU1NSTDIwSXFETGdMeC9hRnJZOHd0S012UHpnSnFZUUNtYkZVMHpZeEdhZ0VCcEhzaVBLYnJKR2FWNTJicEEzMENpaUJHS2VhRTBCeEtiRFdJbjAzK29XYXl3Y0V6TlM4L01TNFU1UGljeEtSVVdQM3pBd0FTSHBWNUJVV1plQ2N3clFORml2Wkw4RWtROEp1Zm53RVRBbm1QNEJ3QW5IK2ZSMFFNQUFBPT0ifQ== -->
+
+<div data-pagedtable=\"false\">
+  <script data-pagedtable-source type=\"application/json\">
+{\"columns\":[{\"label\":[\"\"],\"name\":[\"_rn_\"],\"type\":[\"\"],\"align\":[\"left\"]},{\"label\":[\"p_val\"],\"name\":[1],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"avg_log2FC\"],\"name\":[2],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"pct.1\"],\"name\":[3],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"pct.2\"],\"name\":[4],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"p_val_adj\"],\"name\":[5],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"signif\"],\"name\":[6],\"type\":[\"lgl\"],\"align\":[\"right\"]}],\"data\":[{\"1\":\"0.04557121\",\"2\":\"-1.366276\",\"3\":\"0.105\",\"4\":\"0.167\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"TNF\"},{\"1\":\"0.34407508\",\"2\":\"-1.327531\",\"3\":\"0.186\",\"4\":\"0.142\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"CD40\"},{\"1\":\"0.37745858\",\"2\":\"-1.341335\",\"3\":\"0.118\",\"4\":\"0.083\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"CD80\"},{\"1\":\"0.40013235\",\"2\":\"-1.330424\",\"3\":\"0.278\",\"4\":\"0.292\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"SOCS3\"},{\"1\":\"0.55052009\",\"2\":\"-1.305860\",\"3\":\"0.288\",\"4\":\"0.300\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"PTGS2\"},{\"1\":\"0.63956501\",\"2\":\"-1.293814\",\"3\":\"0.359\",\"4\":\"0.358\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"CD86\"},{\"1\":\"0.78093434\",\"2\":\"-1.347743\",\"3\":\"0.052\",\"4\":\"0.058\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"IRF4\"},{\"1\":\"0.81418920\",\"2\":\"-1.347932\",\"3\":\"0.029\",\"4\":\"0.025\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"SOCS2\"}],\"options\":{\"columns\":{\"min\":{},\"max\":[10],\"total\":[6]},\"rows\":{\"min\":[10],\"max\":[10],\"total\":[8]},\"pages\":{}}}
+  </script>
+</div>
+
+<!-- rnb-frame-end -->
+"

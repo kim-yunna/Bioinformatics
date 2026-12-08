@@ -1,0 +1,5 @@
+"0",""
+"0","#M1 Enrichment (disease vs. normal)"
+"0","M1_de <- de_disease_vs_normal[rownames(de_disease_vs_normal) %in% m1_genes, ]"
+"0","M1_de$signif <- M1_de$p_val < 0.01"
+"0","M1_de"

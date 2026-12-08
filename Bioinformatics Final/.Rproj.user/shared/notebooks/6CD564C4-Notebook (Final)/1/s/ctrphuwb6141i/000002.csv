@@ -1,0 +1,50 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyAtLS0tLS0tLS0gR2VuZSBFbnJpY2htZW50IEFuYWx5c2lzIGZvciBBY3RpdmF0aW9uIE1hcmtlcnMgLS0tLS0tLS0tXG5cbiMgMSkgYnVuZGxlIHlvdXIgbGlzdHMgaW50byBvbmUgb2JqZWN0XG5tYXJrZXIubGlzdCA8LSBsaXN0KFxuICBNMSAgICAgICAgID0gbTFfZ2VuZXMsXG4gIE0yICAgICAgICAgPSBtMl9nZW5lcyxcbiAgQWN0aXZhdGlvbiA9IGFjdGl2YXRpb25fZ2VuZXMsIFxuICBUQU0gPSB0YW1fZ2VuZXNcbilcblxuIyAyKSBjb21wdXRlIHBlcuKAkGNlbGwgbW9kdWxlIHNjb3Jlc1xuIyAgICB0aGlzIGFkZHMgdGhyZWUgbmV3IG1ldGFkYXRhIGNvbHVtbnM6IE0xMSwgTTIxLCBBY3RpdmF0aW9uMVxuc2V1cmF0X2FsbCA8LSBBZGRNb2R1bGVTY29yZShcbiAgb2JqZWN0ICA9IHNldXJhdF9hbGwsXG4gIGZlYXR1cmVzID0gbWFya2VyLmxpc3QsXG4gIG5hbWUgICAgID0gbmFtZXMobWFya2VyLmxpc3QpXG4pXG5cbmdyZXAoXCJNMXxNMnxBY3RpdmF0aW9ufFRBTVwiLCBjb2xuYW1lcyhzZXVyYXRfYWxsQG1ldGEuZGF0YSksIHZhbHVlID0gVFJVRSlcbmBgYCJ9 -->
+
+```r
+# --------- Gene Enrichment Analysis for Activation Markers ---------
+
+# 1) bundle your lists into one object
+marker.list <- list(
+  M1         = m1_genes,
+  M2         = m2_genes,
+  Activation = activation_genes, 
+  TAM = tam_genes
+)
+
+# 2) compute per‐cell module scores
+#    this adds three new metadata columns: M11, M21, Activation1
+seurat_all <- AddModuleScore(
+  object  = seurat_all,
+  features = marker.list,
+  name     = names(marker.list)
+)
+
+grep(\"M1|M2|Activation|TAM\", colnames(seurat_all@meta.data), value = TRUE)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# --------- Gene Enrichment Analysis for Activation Markers ---------
+
+# 1) bundle your lists into one object
+marker.list <- list(
+  M1         = m1_genes,
+  M2         = m2_genes,
+  Activation = activation_genes, 
+  TAM = tam_genes
+)
+
+# 2) compute per‐cell module scores
+#    this adds three new metadata columns: M11, M21, Activation1
+seurat_all <- AddModuleScore(
+  object  = seurat_all,
+  features = marker.list,
+  name     = names(marker.list)
+)
+
+grep(\"M1|M2|Activation|TAM\", colnames(seurat_all@meta.data), value = TRUE)
+```"
+"1","[1] \"M11\"         \"M22\"         \"Activation3\" \"TAM4\"       
+"

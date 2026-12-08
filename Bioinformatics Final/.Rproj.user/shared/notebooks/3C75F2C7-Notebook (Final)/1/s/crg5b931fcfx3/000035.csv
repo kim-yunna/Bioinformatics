@@ -1,0 +1,5 @@
+"0",""
+"0","#TAM Enrichment (Metaplasia vs. Gastritis)"
+"0","de_tam_MvG <- de_meta_vs_gastritis[rownames(de_meta_vs_gastritis) %in% tam_genes, ]"
+"0","de_tam_MvG$signif <- de_tam_MvG$p_val < 0.01"
+"0","de_tam_MvG"

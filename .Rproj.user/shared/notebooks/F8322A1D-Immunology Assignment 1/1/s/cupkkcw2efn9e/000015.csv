@@ -1,0 +1,5 @@
+"0","Idents(seurat_all) <- seurat_all$seurat_clusters"
+"0","th2_markers <- c(""IL5"", ""IL13"",""IL2RA"", ""GATA3"", ""CCR4"", ""PTGDR2"", ""FOXP3"", ""IL10"", ""IL22"", ""IL17A"", ""IL17F"")"
+"0","# Plot violin plots for IL5 and IL13"
+"0","VlnPlot(seurat_all, features = th2_markers, group.by = ""seurat_clusters"", "
+"0","        pt.size = 0, log = TRUE)  # Log scale for better visualization"

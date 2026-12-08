@@ -1,0 +1,232 @@
+---
+title: "Bioinformatics - Immunology Final"
+output: html_notebook
+---
+
+
+```{r}
+# Use Census API to Query desired data as a Seurat Object
+library(cellxgene.census)
+library(dplyr)
+library(Seurat)
+
+# Open the Census
+census <- open_soma(census_version = "2025-01-30")
+
+# --------- Dataset ---------
+# Determine the appropriate dataset ID
+datasets_df <- census$get("census_info")$get("datasets")$read()$concat() %>% as.data.frame()
+# Inspect the dataframe to find the desired dataset ID
+#	UMAP of Cancer Data integration: '7bb64315-9e5a-41b9-9235-59acf9642a3e' 
+# UMAP of all data: 'e5233a94-9e43-418c-8209-6f1400c31530'
+
+# --------- Metadata ---------
+
+# Determine the appropriate dataset ID
+#datasets_df <- census$get("census_info")$get("datasets")$read()$concat() %>% as.data.frame()
+
+# Inspect the column names so you know what to filter on:
+#names(datasets_df)  # should show you 'dataset_id', 'title', 'citation', etc.
+# "soma_joinid == 1428
+
+# Access the cell metadata (obs) for Homo sapiens
+cell_metadata <- census$get("census_data")$get("homo_sapiens")$obs
+
+# Read the filtered cell metadata
+cell_metadata <- cell_metadata$read(
+  value_filter = "dataset_id == 'e5233a94-9e43-418c-8209-6f1400c31530' & tissue_general == 'stomach' & disease %in% c('gastric intestinal metaplasia','gastritis', 'normal') & cell_type == 'macrophage'",
+  column_names = c("dataset_id", "cell_type", "tissue_general", "tissue", "disease", "donor_id"))$concat()
+
+# Convert to R tibble (dataframe)
+cell_metadata <-  as.data.frame(cell_metadata)
+
+# --------- RNA-seq data ---------
+
+#Query the RNA-seq data from census
+
+# Define cell metadata filter
+obs_value_filter <- "dataset_id == 'e5233a94-9e43-418c-8209-6f1400c31530' & tissue_general == 'stomach' & disease %in% c('gastric intestinal metaplasia', 'gastritis', 'normal') & cell_type == 'macrophage'"
+
+# Retrieve normalized RNA expression data as a Seurat object and filter for desired observations
+seurat_obj <- cellxgene.census::get_seurat(
+  census=census, organism = "homo_sapiens", 
+  obs_value_filter = obs_value_filter,  # Filtering based on cell metadata
+  var_value_filter = NULL,  # Filtering based on selected genes, we will take all genes that were measured for the cells chosen
+  X_layers = c(counts = "normalized"),  # Retrieve normalized counts for each variable
+  obs_column_names = c("cell_type", "tissue_general", "tissue", "disease", "donor_id"))  # Include relevant metadata
+
+# Print the Seurat object summary
+print(seurat_obj)
+
+census$close()
+```
+
+```{r}
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+
+# --------- QUALITY CONTROL (QC) ---------
+
+# Remove genes that are not expressed in any cell
+seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = "counts")) > 0])
+
+# --------- CHECK HOW MANY GENES REMAIN ---------
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste("Number of genes remaining after QC1:", num_genes_remaining))
+
+# Filter out genes with very low expression (optional)
+min_cells <- 3  # Set minimum number of cells a gene must be detected in
+seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = "counts") > 0) >= min_cells])
+
+# --------- CHECK HOW MANY GENES REMAIN ---------
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste("Number of genes remaining after QC2:", num_genes_remaining))
+seurat_obj 
+```
+
+```{r}
+# Replace Ensembl IDs with gene symbols for readability
+library(biomaRt)
+
+# Connect to the Ensembl BioMart database 
+ensembl <- useMart("ensembl", dataset = "hsapiens_gene_ensembl")
+# Extract Ensembl IDs from PCA results
+ensembl_ids <- rownames(seurat_obj)
+
+# Query BioMart to retrieve Gene Symbols
+gene_conversion <- getBM(
+    attributes = c("ensembl_gene_id", "hgnc_symbol"),
+    filters = "ensembl_gene_id",
+    values = ensembl_ids,
+    mart = ensembl
+)
+# Ensure no missing values and remove duplicates
+#gene_conversion <- gene_conversion[gene_conversion$hgnc_symbol != "", ]
+#gene_conversion <- gene_conversion[!duplicated(gc$ensembl_gene_id), ]
+gene_conversion <- gene_conversion[
+  gene_conversion$hgnc_symbol != "" &
+  !duplicated(gene_conversion$ensembl_gene_id), ]
+rownames(gene_conversion) <- gene_conversion$ensembl_gene_id
+
+# Ensure only matching Ensembl IDs are used
+common_ensembl_ids <- intersect(rownames(seurat_obj), gene_conversion$ensembl_gene_id)
+
+# Subset gene_conversion to only contain matching IDs
+gene_conversion_filtered <- gene_conversion[gene_conversion$ensembl_gene_id %in% common_ensembl_ids, ]
+
+# Set Ensembl IDs as rownames for easier merging
+rownames(gene_conversion_filtered) <- gene_conversion_filtered$ensembl_gene_id
+
+# Extract current row names (Ensembl IDs) in Seurat object
+ensembl_ids <- rownames(seurat_obj)
+
+# Replace Ensembl IDs with Gene Symbols where available
+new_gene_names <- gene_conversion_filtered[ensembl_ids, "hgnc_symbol"]
+
+# Keep original Ensembl ID where no symbol is found
+new_gene_names[is.na(new_gene_names)] <- ensembl_ids[is.na(new_gene_names)]
+
+# Extract raw counts and update rownames
+counts_matrix <- GetAssayData(seurat_obj, layer = "counts")
+rownames(counts_matrix) <- new_gene_names  # Apply the new names here
+
+# Create a new Seurat object with updated gene names
+seurat_all <- CreateSeuratObject(counts = counts_matrix, meta.data = seurat_obj@meta.data)
+
+rownames(seurat_all)
+```
+
+```{r}
+library(harmony)
+
+# --------- Perform Clustering Analysis ---------
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+seurat_all <- FindVariableFeatures(seurat_all, selection.method = "vst", nfeatures = 2000) %>% ScaleData() %>% RunPCA()
+#use harmony to regress out both tissue-type and donor-specific effects
+#downstream clusters reflect more of the macrophage/disease biology by controlling for unwanted batch effects
+seurat_all <- RunHarmony(seurat_all, group.by.vars = c("tissue"), reduction = "pca", dims.use = 1:30) %>%
+  RunUMAP(reduction = "harmony", dims = 1:30) %>%
+  FindNeighbors(reduction = "harmony", dims = 1:30) %>%
+  FindClusters(resolution = 0.8) %>% # Adjust resolution
+
+
+DimPlot(seurat_all, reduction = "umap", dims = 1,30, label = TRUE, group.by = "seurat_clusters")
+#DimPlot(seurat_control, reduction = "umap", label = FALSE, group.by = c("disease","donor_id", "tissue"))
+#DimPlot(seurat_control, reduction = "umap", label = FALSE, group.by = "donor_id")
+#DimPlot(seurat_control, reduction = "umap", label = FALSE, group.by = "tissue")
+```
+
+```{r}
+# --------- Perform Clustering Analysis ---------
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+seurat_all <- FindVariableFeatures(seurat_all, selection.method = "vst", nfeatures = 2000)
+seurat_all <- ScaleData(seurat_all)
+seurat_all <- RunPCA(seurat_all, npcs = 20)
+ElbowPlot(seurat_all)  # Find optimal PCs
+
+seurat_all <- FindNeighbors(seurat_all, dims = 1:10)
+seurat_all <- FindClusters(seurat_all, resolution = 0.8)  # Adjust resolution
+seurat_all <- RunUMAP(seurat_all, dims = 1:10)
+
+DimPlot(seurat_all, reduction = "umap", label = TRUE, group.by = "seurat_clusters")
+DimPlot(seurat_all, reduction = "umap", label = FALSE, group.by = "disease")
+DimPlot(seurat_all, reduction = "umap", label = FALSE, group.by = "donor_id")
+DimPlot(seurat_all, reduction = "umap", label = FALSE, group.by = "tissue")
+```
+```{r}
+# --------- Perform Clustering Analysis ---------
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+seurat_all <- FindVariableFeatures(seurat_all, selection.method = "vst", nfeatures = 2000) %>% ScaleData() %>% RunPCA()
+ElbowPlot(seurat_all)  # Find optimal PCs
+
+seurat_all <- RunUMAP(seurat_all, dims = 1:10) %>% FindNeighbors(dims = 1:10) %>% FindClusters(resolution = 0.8)  # Adjust resolution
+
+DimPlot(seurat_all, reduction = "umap", label = TRUE, group.by = "seurat_clusters")
+DimPlot(seurat_all, reduction = "umap", label = FALSE, group.by = "disease")
+DimPlot(seurat_all, reduction = "umap", label = FALSE, group.by = c("donor_id", "tissue"))
+```
+
+
+```{r}
+# make sure your active identities are set to disease
+Idents(seurat_all) <- "disease"
+
+# compare metaplasia vs gastritis, controlling for tissue & donor
+de_meta_vs_gastritis <- FindMarkers(
+  object     = seurat_all,
+  ident.1    = "gastric intestinal metaplasia",
+  ident.2    = "gastritis",
+  #test.use   = "LR",                         # logistic‐regression test
+  #latent.vars= c("tissue"),      # covariates to control for
+  logfc.threshold = 0.25
+)
+
+# compare metaplasia vs normal
+de_meta_vs_normal <- FindMarkers(
+  object      = seurat_all,
+  ident.1     = "gastric intestinal metaplasia",
+  ident.2     = "normal",
+  #test.use    = "LR",
+  #latent.vars = c("tissue"),
+  logfc.threshold = 0.25
+)
+
+# compare normal vs gastritis
+de_normal_vs_gastritis <- FindMarkers(
+  object      = seurat_all,
+  ident.1     = "normal",
+  ident.2     = "gastritis",
+  #test.use    = "LR",
+  #latent.vars = c("tissue"),
+  logfc.threshold = 0.25
+)
+
+# take a look
+head(de_meta_vs_gastritis)
+```
+
+
+```{r}
+# Get top PCA loadings (genes contributing most to PCA)
+top_pca_genes <- Loadings(seurat_all, reduction = "pca")[, 1:3]  # First 2 PCs (UMAP uses these)
+head(top_pca_genes, 10)
+```

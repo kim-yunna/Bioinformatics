@@ -1,0 +1,169 @@
+"0","# --------- Perform Clustering Analysis ---------"
+"0","seurat_all <- FindVariableFeatures(seurat_all, selection.method = ""vst"", nfeatures = 2000)"
+"2","Calculating gene variances"
+"2","
+"
+"2","0%   10   20   30   40   50   60   70   80   90   100%
+"
+"2","[----|----|----|----|----|----|----|----|----|----|
+"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","|
+"
+"2","Calculating feature variances of standardized and clipped values"
+"2","
+"
+"2","0%   10   20   30   40   50   60   70   80   90   100%
+"
+"2","[----|----|----|----|----|----|----|----|----|----|
+"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","*"
+"2","|
+"
+"0","seurat_all <- ScaleData(seurat_all)"
+"2","Centering and scaling data matrix
+"
+"2","  |                                                                                                              "
+"2","  |                                                                                                        |   0%"
+"2","  |                                                                                                              "
+"2","  |====================================================                                                    |  50%"
+"2","  |                                                                                                              "
+"2","  |========================================================================================================| 100%"
+"2","
+"
+"0","seurat_all <- RunPCA(seurat_all, npcs = 20)"
+"2","PC_ 1 
+Positive:  PERP, CST3, ZBTB8OS, WFDC2, NR4A1, PMAIP1, MPC2, SLPI, SLC1A5, GGA1 
+	   ZNF148, PSMD10, MECP2, ADAM28, PLPP1, S100A16, ARPC4, VSIR, RPA3, MKNK2 
+	   CCAR1, CCM2, ESF1, JADE2, IL2RB, CCNL2, BFAR, CP, BCL3, CCDC25 
+Negative:  ACTB, MT-ND4L, MT-CO1, EEF1B2, RPL7, MT-CO2, KLF2, MT-CYB, GAPDH, GIMAP7 
+	   RPS25, MRPL20, LINC00861, PSME1, UCP2, H1-10, HLA-B, CCR7, CD7, SELL 
+	   HBB, TMEM120A, LDHA, BACH2, PKM, HLA-C, IMP3, TCF7, LEF1, SLC35B4 
+PC_ 2 
+Positive:  MT-CYB, MT-CO2, MT-CO1, MT-CO3, MT-ND4L, ACTB, HLA-C, HLA-B, HLA-A, MT-ND6 
+	   LYPD2, MT-ATP6, MT-ND1, JUND, HBB, H1-10, CLIC1, ITM2B, EEF1B2, RPS18 
+	   WFDC2, MALAT1, MT-ND3, PSMB9, MUC1, ZNF592, C6orf226, H3-3B, BRD4, PLEKHM2 
+Negative:  RPS6, RPS29, RPS20, MT-RNR2, RPL31, RPL13A, SNHG5, GAS5, RPL27A, RPL26 
+	   ENSG00000275110, MT-RNR1, TSC22D3, CXCR4, SRGN, RGS1, ZNF90, UBBP4, PPP1R15A, PTPRCAP 
+	   KLF6, TNFAIP3, PCED1B-AS1, IGHA1, FOS, RPS10, ENSG00000285852, GPR183, JCHAIN, LHCGR 
+PC_ 3 
+Positive:  RPL7, GAPDH, ACTB, RPS18, RPS27, RPS25, PSME1, RPS17, EEF1B2, MT-ND4L 
+	   LDHA, MT-CO1, PKM, DCTN2, HLA-A, HLA-B, GIMAP7, PSMB9, MRPL20, ATP6V0C 
+	   LINC00861, H3-3B, GGA1, TMEM65, RPUSD3, CDK12, C11orf21, DALRD3, SGPP1, UCP2 
+Negative:  MIAT, FAM228B, BLK, TRAV1-2, WBP1, RNF122, KMT2D, DCAF5, JMY, RAB33A 
+	   UBAP2, ZBED5-AS1, PLXNC1, HERPUD2-AS1, PARG, DYNC2I2, C2CD2L, MCOLN2, TRMT1, ENSG00000268584 
+	   MAGEF1, NUDT7, KMT5C, LAPTM4B, LYPD2, TM9SF4, SIN3B, IL13RA1, ABITRAM, ENTPD5 
+PC_ 4 
+Positive:  RPS27, RPL7, RPS18, RPS25, FAM228B, BLK, GLRX5, MIAT, NDUFS8, ITFG2 
+	   LTB, EEF1B2, RAB33A, RPS17, ARL8A, RTL8A, KRT10-AS1, SYDE2, PSME1, LINC01550 
+	   GIMAP7, DCAF4, CLEC2D, CHIC2, CXCL16, PARG, TRBC2, WBP1, SRGAP3, IPP 
+Negative:  TJP3, GOLIM4, PRKAR2B, UPK1B, NWD1, SPAG17, NET1, ETFDH, CCDC80, PGM3 
+	   C17orf75, ZNF641, PI4K2B, TRBV2, KRT17, IER5, VEGFA, SETDB1, FCHSD2, RBP1 
+	   TMEM232, CRNDE, JUN, TRIM32, RPUSD1, C1orf50, ING2, SMIM22, TARS2, CLEC7A 
+PC_ 5 
+Positive:  RPS27, PLXNC1, GIMAP7, IL7R, MT-ND2, MALAT1, NUDT7, RPL7, MT-CO3, RNF122 
+	   DYNC2I2, LINC01550, TRAV1-2, KRT7, TCF7, ZBED5-AS1, ITGA5, TRMT1, JMY, ABHD15 
+	   ENSG00000268584, LEF1, MT-ATP6, RPL13A, HERPUD2-AS1, IL13RA1, WBP1, MUC16, PARG, RPL26 
+Negative:  ASB1, TNFRSF4, BATF, IL12RB2, DUSP2, TNFRSF18, SLC43A3, NSUN4, CD83, TRAV8-3 
+	   SIRPG, CTDSPL2, TATDN3, NFKBIA, TNRC18, STK38L, THOC5, DIPK1A, UBE2D3-AS1, ZNF398 
+	   PSEN2, IL32, FCHSD2, EPS8L1, DMD, WDTC1, USP49, TASP1, HACD2, MLPH 
+"
+"0","ElbowPlot(seurat_all)  # Find optimal PCs"

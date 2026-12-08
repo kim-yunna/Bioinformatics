@@ -1,0 +1,7 @@
+"0","# Subset the Seurat object to include only Treg cells"
+"0","seurat_Treg <- subset(seurat_all, subset = Annotations == ""T regulatory cells"")"
+"0",""
+"0","Idents(seurat_Treg) <- ""disease"""
+"0","Treg_markers <- c(""IL10"", ""TGFB1"", ""CTLA4"", ""IL2RG"", ""IL2RA"", ""FOXP3"")"
+"0","VlnPlot(seurat_Treg, features = Treg_markers, group.by = ""disease"", "
+"0","        pt.size = 0, log = FALSE)  # Log scale for better visualization"

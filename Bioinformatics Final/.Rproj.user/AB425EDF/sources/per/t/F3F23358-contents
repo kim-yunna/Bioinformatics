@@ -1,0 +1,394 @@
+---
+title: "Bioinformatics - Immunology Final"
+output:
+  pdf_document: default
+  html_notebook: default
+---
+
+```{r}
+# Use Census API to Query desired data as a Seurat Object
+library(cellxgene.census)
+library(dplyr)
+library(Seurat)
+
+# Open the Census
+census <- open_soma(census_version = "2025-01-30")
+
+# --------- Dataset ---------
+# Determine the appropriate dataset ID
+datasets_df <- census$get("census_info")$get("datasets")$read()$concat() %>% as.data.frame()
+# Inspect the dataframe to find the desired dataset ID
+#	UMAP of Cancer Data integration: '7bb64315-9e5a-41b9-9235-59acf9642a3e' 
+# UMAP of all data: 'e5233a94-9e43-418c-8209-6f1400c31530'
+
+# --------- Metadata ---------
+
+# Determine the appropriate dataset ID
+#datasets_df <- census$get("census_info")$get("datasets")$read()$concat() %>% as.data.frame()
+
+# Inspect the column names so you know what to filter on:
+#names(datasets_df)  # should show you 'dataset_id', 'title', 'citation', etc.
+# "soma_joinid == 1428
+
+# Access the cell metadata (obs) for Homo sapiens
+cell_metadata <- census$get("census_data")$get("homo_sapiens")$obs
+
+# Read the filtered cell metadata
+cell_metadata <- cell_metadata$read(
+  value_filter = "dataset_id == 'e5233a94-9e43-418c-8209-6f1400c31530' & tissue_general == 'stomach' & disease %in% c('gastric intestinal metaplasia','gastritis', 'normal') & cell_type == 'macrophage'",
+  column_names = c("dataset_id", "cell_type", "tissue_general", "tissue", "disease", "donor_id"))$concat()
+
+# Convert to R tibble (dataframe)
+cell_metadata <-  as.data.frame(cell_metadata)
+
+# --------- RNA-seq data ---------
+
+#Query the RNA-seq data from census
+
+# Define cell metadata filter
+obs_value_filter <- "dataset_id == 'e5233a94-9e43-418c-8209-6f1400c31530' & tissue_general == 'stomach' & disease %in% c('gastric intestinal metaplasia', 'gastritis', 'normal') & cell_type == 'macrophage'"
+
+# Retrieve normalized RNA expression data as a Seurat object and filter for desired observations
+seurat_obj <- cellxgene.census::get_seurat(
+  census=census, organism = "homo_sapiens", 
+  obs_value_filter = obs_value_filter,  # Filtering based on cell metadata
+  var_value_filter = NULL,  # Filtering based on selected genes, we will take all genes that were measured for the cells chosen
+  X_layers = c(counts = "normalized"),  # Retrieve normalized counts for each variable
+  obs_column_names = c("cell_type", "tissue_general", "tissue", "disease", "donor_id"))  # Include relevant metadata
+
+# Print the Seurat object summary
+print(seurat_obj)
+
+census$close()
+
+```
+
+
+```{r}
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+
+# --------- QUALITY CONTROL (QC) ---------
+
+# Remove genes that are not expressed in any cell
+seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = "counts")) > 0])
+
+# --------- CHECK HOW MANY GENES REMAIN ---------
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste("Number of genes remaining after QC1:", num_genes_remaining))
+
+# Filter out genes with very low expression (optional)
+min_cells <- 3  # Set minimum number of cells a gene must be detected in
+seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = "counts") > 0) >= min_cells])
+
+# --------- CHECK HOW MANY GENES REMAIN ---------
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste("Number of genes remaining after QC2:", num_genes_remaining))
+seurat_obj 
+```
+
+```{r}
+# Replace Ensembl IDs with gene symbols for readability
+library(biomaRt)
+
+# Connect to the Ensembl BioMart database 
+ensembl <- useMart("ensembl", dataset = "hsapiens_gene_ensembl")
+# Extract Ensembl IDs from PCA results
+ensembl_ids <- rownames(seurat_obj)
+
+# Query BioMart to retrieve Gene Symbols
+gene_conversion <- getBM(
+    attributes = c("ensembl_gene_id", "hgnc_symbol"),
+    filters = "ensembl_gene_id",
+    values = ensembl_ids,
+    mart = ensembl
+)
+# Ensure no missing values and remove duplicates
+gene_conversion <- gene_conversion[gene_conversion$hgnc_symbol != "" & !duplicated(gene_conversion$ensembl_gene_id), ]
+rownames(gene_conversion) <- gene_conversion$ensembl_gene_id
+
+# Ensure only matching Ensembl IDs are used
+common_ensembl_ids <- intersect(rownames(seurat_obj), gene_conversion$ensembl_gene_id)
+
+# Subset gene_conversion to only contain matching IDs
+gene_conversion_filtered <- gene_conversion[gene_conversion$ensembl_gene_id %in% common_ensembl_ids, ]
+
+# Set Ensembl IDs as rownames for easier merging
+rownames(gene_conversion_filtered) <- gene_conversion_filtered$ensembl_gene_id
+
+# Extract current row names (Ensembl IDs) in Seurat object
+ensembl_ids <- rownames(seurat_obj)
+
+# Replace Ensembl IDs with Gene Symbols where available
+new_gene_names <- gene_conversion_filtered[ensembl_ids, "hgnc_symbol"]
+
+# Keep original Ensembl ID where no symbol is found
+new_gene_names[is.na(new_gene_names)] <- ensembl_ids[is.na(new_gene_names)]
+
+# Extract raw counts and update rownames
+counts_matrix <- GetAssayData(seurat_obj, layer = "counts")
+rownames(counts_matrix) <- new_gene_names  # Apply the new names here
+
+# Create a new Seurat object with updated gene names
+seurat_all <- CreateSeuratObject(counts = counts_matrix, meta.data = seurat_obj@meta.data)
+
+rownames(seurat_all) 
+```
+
+```{r}
+# --------- Perform Clustering Analysis ---------
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+seurat_all <- FindVariableFeatures(seurat_all, selection.method = "vst", nfeatures = 2000) %>% ScaleData() %>% RunPCA()
+ElbowPlot(seurat_all)  # Find optimal PCs
+
+seurat_all <- RunUMAP(seurat_all, dims = 1:20) %>% FindNeighbors(dims = 1:20) %>% FindClusters(resolution = 0.8)  # 
+
+DimPlot(seurat_all, reduction = "umap", label = TRUE, group.by = "seurat_clusters")
+DimPlot(seurat_all, reduction = "umap", label = FALSE, group.by = "disease")
+DimPlot(seurat_all, reduction = "umap", label = FALSE, group.by = "donor_id")
+DimPlot(seurat_all, reduction = "umap", label = FALSE, group.by = "tissue")
+```
+
+
+```{r}
+# --------- Define Marker Gene Lists ---------
+
+activation_genes <- c("TNF", "CD40", "CD80", "CD86", "PTGS2", "IRF4", "SOCS3", "SOCS2")
+
+m1_genes <- c("IL1A", "IL1B", "IL6", "TLR2", "TLR4", "CD80", "CD86", "CD68", "CXCL9", "CXCL10")
+
+m2_genes <- c("TGFB1", "CD163", "MRC1", "IL10", "CCL17", "CCL18", "CCL22", "PPARG", "CSF1R", "STAT6")
+
+tam_genes <- c("TGFB1", "CSF1", "MARCO", "CCL2", "PDGFB", "PDCD1LG2")
+
+# Check if we have data for these genes
+m1_presence <- data.frame(
+  gene    = m1_genes,
+  in_data = m1_genes %in% rownames(seurat_all)
+)
+m2_presence <- data.frame(
+  gene    = m2_genes,
+  in_data = m2_genes %in% rownames(seurat_all)
+)
+act_presence <- data.frame(
+  gene    = activation_genes,
+  in_data = activation_genes %in% rownames(seurat_all)
+)
+tam_presence <- data.frame(
+  gene    = tam_genes,
+  in_data = tam_genes %in% rownames(seurat_all)
+)
+# Check which are missing and remove from the list
+missing_m1  <- m1_presence$gene[!m1_presence$in_data]
+missing_m2  <- m2_presence$gene[!m2_presence$in_data]
+missing_act <- act_presence$gene[!act_presence$in_data]
+missing_tam <- tam_presence$gene[!tam_presence$in_data]
+
+missing_m1
+missing_m2
+missing_act
+missing_tam
+```
+
+```{r}
+# --------- Gene Enrichment Analysis for Activation Markers ---------
+
+# 1) bundle your lists into one object
+marker.list <- list(
+  M1         = m1_genes,
+  M2         = m2_genes,
+  Activation = activation_genes, 
+  TAM = tam_genes
+)
+
+# 2) compute per‐cell module scores
+#    this adds three new metadata columns: M11, M21, Activation1
+seurat_all <- AddModuleScore(
+  object  = seurat_all,
+  features = marker.list,
+  name     = names(marker.list)
+)
+
+grep("M1|M2|Activation|TAM", colnames(seurat_all@meta.data), value = TRUE)
+```
+
+```{r}
+#Violin Plot
+library (ggplot2)
+features <- c("M11", "M22", "Activation3", "TAM4")
+
+Vplots <-VlnPlot(
+  object    = seurat_all,
+  features  = features,
+  group.by  = "disease",   # your active identities
+  pt.size   = 0.01,           # hide individual points
+) 
+
+# give each its own ggtitle
+Vplots[[1]] <- Vplots[[1]] + ggtitle("M1 polarization score") + xlab("Disease Condition") + RotatedAxis() 
+Vplots[[2]] <- Vplots[[2]] + ggtitle("M2 polarization score") + xlab("Disease Condition") + RotatedAxis() 
+Vplots[[3]] <- Vplots[[3]] + ggtitle("Activation score") + xlab("Disease Condition") + RotatedAxis() 
+Vplots[[4]] <- Vplots[[4]] + ggtitle("TAM score") + xlab("Disease Condition") + RotatedAxis() 
+
+Vplots[[3]] + Vplots[[1]] + Vplots[[2]] + Vplots[[4]]
+
+#Same info as a V plot
+Fplots <- FeaturePlot(
+  object    = seurat_all,
+  features  = features,
+  split.by  = "disease",   #separate panels per condition
+  reduction = "umap"       
+)
+
+Fplots[[1]] <- Fplots[[1]] + ggtitle("M1 polarization score") 
+Fplots[[2]] <- Fplots[[2]] + ggtitle("M2 polarization score")
+Fplots[[3]] <- Fplots[[3]] + ggtitle("Activation score") 
+Fplots[[4]] <- Fplots[[4]] + ggtitle("TAM score") 
+
+Fplots[[3]] + Fplots[[1]] + Fplots[[2]] + Fplots[[4]]
+
+DP1<- DotPlot(seurat_all, features = activation_genes, group.by="disease")+ ylab("Disease Condition") + ggtitle("Activation markers") + RotatedAxis() 
+DP2<- DotPlot(seurat_all, features = m1_genes,         group.by="disease")+ ylab("Disease Condition")+ ggtitle("M1 markers") + RotatedAxis() 
+DP3<- DotPlot(seurat_all, features = m2_genes,         group.by="disease")+ ylab("Disease Condition")+ ggtitle("M2 markers") + RotatedAxis() 
+DP4<- DotPlot(seurat_all, features = tam_genes,        group.by="disease")+ ylab("Disease Condition") + ggtitle("TAM markers") + RotatedAxis() 
+DP1 + DP2 + DP3 + DP4 
+```
+
+
+```{r}
+# make sure your active identities are set to disease
+Idents(seurat_all) <- "disease"
+
+# compare disease vs normal
+de_disease_vs_normal <- FindMarkers(
+  object      = seurat_all,
+  ident.2     = c("gastric intestinal metaplasia", "gastritis"),
+  ident.1     = "normal",
+  logfc.threshold = 0.25
+)
+
+# compare metaplasia vs gastritis, (cannot controlling for tissue & donor)
+de_meta_vs_gastritis <- FindMarkers(
+  object     = seurat_all,
+  ident.2    = "gastric intestinal metaplasia",
+  ident.1    = "gastritis",
+  #test.use   = "LR", latent.vars= c("tissue", "donor"), # logistic‐regression test, covariates to control
+  logfc.threshold = 0.25
+)
+
+# compare metaplasia vs normal, (cannot controlling for tissue & donor)
+de_meta_vs_normal <- FindMarkers(
+  object     = seurat_all,
+  ident.1    = "gastric intestinal metaplasia",
+  ident.2    = "normal",
+  #test.use   = "LR", latent.vars= c("tissue", "donor"), # logistic‐regression test, covariates to control
+  logfc.threshold = 0.25
+)
+
+# compare gastritis vs normal, (cannot controlling for tissue & donor)
+de_gastritis_vs_normal <- FindMarkers(
+  object     = seurat_all,
+  ident.1    = "gastritis",
+  ident.2    = "normal",
+  #test.use   = "LR", latent.vars= c("tissue", "donor"), # logistic‐regression test, covariates to control
+  logfc.threshold = 0.25
+)
+
+de_disease_vs_normal
+de_meta_vs_gastritis
+de_meta_vs_normal
+de_gastritis_vs_normal
+
+
+```
+
+
+```{r}
+
+# --------- Significance Check (inclusive significance testing based on p-values) ---------
+
+# Activation enrichment (disease vs. normal)
+act_de <- de_disease_vs_normal[rownames(de_disease_vs_normal) %in% activation_genes, ]
+act_de$signif <- act_de$p_val < 0.01
+act_de
+
+#M1 Enrichment (disease vs. normal)
+M1_de <- de_disease_vs_normal[rownames(de_disease_vs_normal) %in% m1_genes, ]
+M1_de$signif <- M1_de$p_val < 0.01
+M1_de
+
+#M1 Enrichment (gastritis vs. normal)
+M1_de_GvN <- de_gastritis_vs_normal[rownames(de_gastritis_vs_normal) %in% m1_genes, ]
+M1_de_GvN$signif <- M1_de_GvN$p_val < 0.01
+M1_de_GvN
+
+#M2 Enrichment (disease vs. normal)
+M2_de <- de_disease_vs_normal[rownames(de_disease_vs_normal) %in% m2_genes, ]
+M2_de$signif <- M2_de$p_val < 0.01
+M2_de
+
+#M2 Enrichment (metaplasia vs. normal)
+M2_de_MvN <- de_meta_vs_normal[rownames(de_disease_vs_normal) %in% m2_genes, ]
+M2_de_MvN$signif <- M2_de_MvN$p_val < 0.01
+M2_de_MvN
+
+#TAM Enrichment (disease vs. normal)
+TAM_de <- de_disease_vs_normal[rownames(de_disease_vs_normal) %in% tam_genes, ]
+TAM_de$signif <- TAM_de$p_val < 0.01
+TAM_de
+
+# Activation enrichment (Metaplasia vs. Gastritis)
+act_de_MvG <- de_meta_vs_gastritis[rownames(de_meta_vs_gastritis) %in% activation_genes, ]
+act_de_MvG$signif <- act_de_MvG$p_val < 0.01
+act_de_MvG
+
+#M1 Enrichment (Metaplasia vs. Gastritis)
+M1_de_MvG <- de_meta_vs_gastritis[rownames(de_meta_vs_gastritis) %in% m1_genes, ]
+M1_de_MvG$signif <- M1_de_MvG$p_val < 0.01
+M1_de_MvG
+
+#M2 Enrichment (Metaplasia vs. Gastritis)
+M2_de_MvG <- de_meta_vs_gastritis[rownames(de_meta_vs_gastritis) %in% m2_genes, ]
+M2_de_MvG$signif <- M2_de_MvG$p_val < 0.01
+M2_de_MvG
+
+#TAM Enrichment (Metaplasia vs. Gastritis)
+de_tam_MvG <- de_meta_vs_gastritis[rownames(de_meta_vs_gastritis) %in% tam_genes, ]
+de_tam_MvG$signif <- de_tam_MvG$p_val < 0.01
+de_tam_MvG
+
+```
+```{r}
+
+V <-VlnPlot(
+  object    = seurat_all,
+  features  = m1_genes,
+  group.by  = "disease",   # your active identities
+  pt.size   = 0.01,           # hide individual points
+) 
+V
+V <-VlnPlot(
+  object    = seurat_all,
+  features  = m2_genes,
+  group.by  = "disease",   # your active identities
+  pt.size   = 0.01,           # hide individual points
+) 
+V
+V <-VlnPlot(
+  object    = seurat_all,
+  features  = tam_genes,
+  group.by  = "disease",   # your active identities
+  pt.size   = 0.01,           # hide individual points
+) 
+V
+```
+```{r}
+V <-VlnPlot(
+  object    = seurat_all,
+  features  = "CCL2",
+  group.by  = "disease",   # your active identities
+  pt.size   = 0.01,           # hide individual points
+) 
+V
+```
+
+

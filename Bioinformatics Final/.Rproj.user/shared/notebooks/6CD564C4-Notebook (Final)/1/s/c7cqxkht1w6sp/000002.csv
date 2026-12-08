@@ -1,0 +1,75 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBGb2xsb3dpbmcgU2V1cmF0IGRvY3VtZW50YXRpb24gZnJvbSBOSUg6IGh0dHBzOi8vYmlvaW5mb3JtYXRpY3MuY2NyLmNhbmNlci5nb3YvZG9jcy9nZXR0aW5nLXN0YXJ0ZWQtd2l0aC1zY3JuYS1zZXEvSW50cm9Ub1JfU2V1cmF0L1xuXG4jIC0tLS0tLS0tLSBRVUFMSVRZIENPTlRST0wgKFFDKSAtLS0tLS0tLS1cblxuIyBSZW1vdmUgZ2VuZXMgdGhhdCBhcmUgbm90IGV4cHJlc3NlZCBpbiBhbnkgY2VsbFxuc2V1cmF0X29iaiA8LSBzdWJzZXQoc2V1cmF0X29iaiwgZmVhdHVyZXMgPSByb3duYW1lcyhzZXVyYXRfb2JqKVtNYXRyaXg6OnJvd1N1bXMoR2V0QXNzYXlEYXRhKHNldXJhdF9vYmosIGxheWVyID0gXCJjb3VudHNcIikpID4gMF0pXG5cbiMgLS0tLS0tLS0tIENIRUNLIEhPVyBNQU5ZIEdFTkVTIFJFTUFJTiAtLS0tLS0tLS1cbm51bV9nZW5lc19yZW1haW5pbmcgPC0gbGVuZ3RoKHJvd25hbWVzKHNldXJhdF9vYmopKVxucHJpbnQocGFzdGUoXCJOdW1iZXIgb2YgZ2VuZXMgcmVtYWluaW5nIGFmdGVyIFFDMTpcIiwgbnVtX2dlbmVzX3JlbWFpbmluZykpXG5gYGAifQ== -->
+
+```r
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+
+# --------- QUALITY CONTROL (QC) ---------
+
+# Remove genes that are not expressed in any cell
+seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = \"counts\")) > 0])
+
+# --------- CHECK HOW MANY GENES REMAIN ---------
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste(\"Number of genes remaining after QC1:\", num_genes_remaining))
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
+
+# --------- QUALITY CONTROL (QC) ---------
+
+# Remove genes that are not expressed in any cell
+seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = \"counts\")) > 0])
+
+# --------- CHECK HOW MANY GENES REMAIN ---------
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste(\"Number of genes remaining after QC1:\", num_genes_remaining))
+```"
+"1","[1] \"Number of genes remaining after QC1: 15564\"
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBGaWx0ZXIgb3V0IGdlbmVzIHdpdGggdmVyeSBsb3cgZXhwcmVzc2lvbiAob3B0aW9uYWwpXG5taW5fY2VsbHMgPC0gMyAgIyBTZXQgbWluaW11bSBudW1iZXIgb2YgY2VsbHMgYSBnZW5lIG11c3QgYmUgZGV0ZWN0ZWQgaW5cbnNldXJhdF9vYmogPC0gc3Vic2V0KHNldXJhdF9vYmosIGZlYXR1cmVzID0gcm93bmFtZXMoc2V1cmF0X29iailbTWF0cml4Ojpyb3dTdW1zKEdldEFzc2F5RGF0YShzZXVyYXRfb2JqLCBsYXllciA9IFwiY291bnRzXCIpID4gMCkgPj0gbWluX2NlbGxzXSlcblxuIyAtLS0tLS0tLS0gQ0hFQ0sgSE9XIE1BTlkgR0VORVMgUkVNQUlOIC0tLS0tLS0tLVxubnVtX2dlbmVzX3JlbWFpbmluZyA8LSBsZW5ndGgocm93bmFtZXMoc2V1cmF0X29iaikpXG5wcmludChwYXN0ZShcIk51bWJlciBvZiBnZW5lcyByZW1haW5pbmcgYWZ0ZXIgUUMyOlwiLCBudW1fZ2VuZXNfcmVtYWluaW5nKSlcbmBgYCJ9 -->
+
+```r
+# Filter out genes with very low expression (optional)
+min_cells <- 3  # Set minimum number of cells a gene must be detected in
+seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = \"counts\") > 0) >= min_cells])
+
+# --------- CHECK HOW MANY GENES REMAIN ---------
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste(\"Number of genes remaining after QC2:\", num_genes_remaining))
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# Filter out genes with very low expression (optional)
+min_cells <- 3  # Set minimum number of cells a gene must be detected in
+seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = \"counts\") > 0) >= min_cells])
+
+# --------- CHECK HOW MANY GENES REMAIN ---------
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste(\"Number of genes remaining after QC2:\", num_genes_remaining))
+```"
+"1","[1] \"Number of genes remaining after QC2: 12098\"
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuc2V1cmF0X29iaiBcbmBgYCJ9 -->
+
+```r
+seurat_obj 
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+seurat_obj 
+```"
+"1","An object of class Seurat 
+12098 features across 594 samples within 1 assay 
+Active assay: RNA (12098 features, 0 variable features)
+ 2 layers present: counts, data
+"

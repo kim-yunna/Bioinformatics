@@ -1,0 +1,31 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuXG4jTTIgRW5yaWNobWVudCAoZGlzZWFzZSB2cy4gbm9ybWFsKVxuTTJfZGUgPC0gZGVfZGlzZWFzZV92c19ub3JtYWxbcm93bmFtZXMoZGVfZGlzZWFzZV92c19ub3JtYWwpICVpbiUgbTJfZ2VuZXMsIF1cbk0yX2RlJHNpZ25pZiA8LSBNMl9kZSRwX3ZhbCA8IDAuMDFcbk0yX2RlXG5gYGAifQ== -->
+
+```r
+
+#M2 Enrichment (disease vs. normal)
+M2_de <- de_disease_vs_normal[rownames(de_disease_vs_normal) %in% m2_genes, ]
+M2_de$signif <- M2_de$p_val < 0.01
+M2_de
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+
+#M2 Enrichment (disease vs. normal)
+M2_de <- de_disease_vs_normal[rownames(de_disease_vs_normal) %in% m2_genes, ]
+M2_de$signif <- M2_de$p_val < 0.01
+M2_de
+```"
+"1","
+<!-- rnb-frame-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbImRhdGEuZnJhbWUiXSwibnJvdyI6OSwibmNvbCI6Niwic3VtbWFyeSI6eyJEZXNjcmlwdGlvbiI6WyJkZiBbOSDDlyA2XSJdfX0sInJkZiI6Ikg0c0lBQUFBQUFBQUF3dHlpVERtaXVCaVlHQmdabUJoWVdKZ1pnVXlHVmhEUTl4MExSZ1lnQUlNREl3TUxBeWNJTG9DcUVnWXlHQURZajRnNXJTOWQ3Q3JjOFhaWC9aaFR4clB2R0xLdEUveW1MMHQwc0hlZnVyR2IzV1hmb3ZhTHloNDY5OHIrc04ra1pKeTlJM2tkL2JiajZWTEJUKzlZMy9XWHYvL082a0krMHNmdDE1Yk5DOEladDcrci9NVGwxNlRrOW4vZGVtV0R5dUVYZlovbmZRMzhwWFJpZjFmZHErclkxYmZzdjlybXN1Uy93MEorNzk4TTlrZ0hKS3gvMHVYU3RGQ3hqLzd2ekt4UjJWdGF0bi8xZGpjL3RZbUM1aDVERkJnZjhqMzBzZVZ2NS9iSDE4blV2WFFmWjM5bHIrZnQ3a3VQRzFmczRiRFVPMWxwZjFLc1hadEpoNHYrNnQ4WVN3U2swdnR6NERCV2Z1ZHQ1VXVQRTF3Z3BsbnZ5UHdkYXZjamlENzg5WXBVVEpyT093dlFjMmRCNUdBMHgyVFMvWmsxZjJ5djlscDduMXMrUWU0dXMxQVcwOGRhSWFaWjdkdDY4M2dyMjhqN0Q5QTNVa21EUVJjVVA4eUltRWNBQ1ZTV2ZNU2MxT0xnUXdCY01SQ0JRdml5eEp6b0J5dXhMTDArSno4ZENNM1o3aDBjb21lSVRMSENNcmhCR3VNVDB6SmdncXdGV2VtNTJXbW9WbktXWlJmcm9kc01TZFVnc1hUeDlBQVpyQ3ppNkdaTVV6Q044Z1picU96czQraEJZd1RFT0FZNUk0a1kyUUU1d1M3R1FiQk9DSHViazV3QTRKREhFUE0wQU1pT1NleEdPWWVtQ0JYU21KSm9sNWFFZENwUU40L05DM3MrUVVsbWZsNVFFMU1vR3pCaXFhWnNRaE5RS0EwRCtUcEZOM2tqTks4YkYwVEEyaTh3ZUtMRjBweklySFpJSFl5L1llYXhRb0wyTlM4OU15OFZKampjeEtUVW1FUnhnY01YWERnNmhVVVplYVZ3THdDRkMzV0s4a3ZRVVJzY240T1RBVHNPWVovQU9Xc1lmTU9CQUFBIn0= -->
+
+<div data-pagedtable=\"false\">
+  <script data-pagedtable-source type=\"application/json\">
+{\"columns\":[{\"label\":[\"\"],\"name\":[\"_rn_\"],\"type\":[\"\"],\"align\":[\"left\"]},{\"label\":[\"p_val\"],\"name\":[1],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"avg_log2FC\"],\"name\":[2],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"pct.1\"],\"name\":[3],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"pct.2\"],\"name\":[4],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"p_val_adj\"],\"name\":[5],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"signif\"],\"name\":[6],\"type\":[\"lgl\"],\"align\":[\"right\"]}],\"data\":[{\"1\":\"1.118897e-10\",\"2\":\"-1.351411\",\"3\":\"0.000\",\"4\":\"0.095\",\"5\":\"1.353642e-06\",\"6\":\"TRUE\",\"_rn_\":\"IL10\"},{\"1\":\"1.397254e-03\",\"2\":\"-1.352956\",\"3\":\"0.143\",\"4\":\"0.244\",\"5\":\"1.000000e+00\",\"6\":\"TRUE\",\"_rn_\":\"CD163\"},{\"1\":\"2.231888e-03\",\"2\":\"-1.348386\",\"3\":\"0.185\",\"4\":\"0.286\",\"5\":\"1.000000e+00\",\"6\":\"TRUE\",\"_rn_\":\"MRC1\"},{\"1\":\"2.118669e-02\",\"2\":\"-1.295821\",\"3\":\"0.082\",\"4\":\"0.030\",\"5\":\"1.000000e+00\",\"6\":\"FALSE\",\"_rn_\":\"CCL18\"},{\"1\":\"3.211156e-02\",\"2\":\"-1.337468\",\"3\":\"0.007\",\"4\":\"0.030\",\"5\":\"1.000000e+00\",\"6\":\"FALSE\",\"_rn_\":\"PPARG\"},{\"1\":\"3.541670e-02\",\"2\":\"-1.310109\",\"3\":\"0.049\",\"4\":\"0.012\",\"5\":\"1.000000e+00\",\"6\":\"FALSE\",\"_rn_\":\"CCL22\"},{\"1\":\"9.287114e-02\",\"2\":\"-1.283726\",\"3\":\"0.329\",\"4\":\"0.399\",\"5\":\"1.000000e+00\",\"6\":\"FALSE\",\"_rn_\":\"CSF1R\"},{\"1\":\"2.284908e-01\",\"2\":\"-1.312995\",\"3\":\"0.225\",\"4\":\"0.286\",\"5\":\"1.000000e+00\",\"6\":\"FALSE\",\"_rn_\":\"TGFB1\"},{\"1\":\"2.960028e-01\",\"2\":\"-1.325004\",\"3\":\"0.101\",\"4\":\"0.077\",\"5\":\"1.000000e+00\",\"6\":\"FALSE\",\"_rn_\":\"STAT6\"}],\"options\":{\"columns\":{\"min\":{},\"max\":[10],\"total\":[6]},\"rows\":{\"min\":[10],\"max\":[10],\"total\":[9]},\"pages\":{}}}
+  </script>
+</div>
+
+<!-- rnb-frame-end -->
+"

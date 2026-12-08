@@ -1,0 +1,1 @@
+"0","DimPlot(seurat_all, reduction = ""umap"", label = FALSE, group.by = ""disease"")"

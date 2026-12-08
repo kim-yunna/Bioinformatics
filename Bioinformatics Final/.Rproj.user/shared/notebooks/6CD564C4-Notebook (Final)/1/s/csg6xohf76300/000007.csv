@@ -1,0 +1,31 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuXG4jVEFNIEVucmljaG1lbnQgKGRpc2Vhc2UgdnMuIG5vcm1hbClcblRBTV9kZSA8LSBkZV9kaXNlYXNlX3ZzX25vcm1hbFtyb3duYW1lcyhkZV9kaXNlYXNlX3ZzX25vcm1hbCkgJWluJSB0YW1fZ2VuZXMsIF1cblRBTV9kZSRzaWduaWYgPC0gVEFNX2RlJHBfdmFsIDwgMC4wMVxuVEFNX2RlXG5gYGAifQ== -->
+
+```r
+
+#TAM Enrichment (disease vs. normal)
+TAM_de <- de_disease_vs_normal[rownames(de_disease_vs_normal) %in% tam_genes, ]
+TAM_de$signif <- TAM_de$p_val < 0.01
+TAM_de
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+
+#TAM Enrichment (disease vs. normal)
+TAM_de <- de_disease_vs_normal[rownames(de_disease_vs_normal) %in% tam_genes, ]
+TAM_de$signif <- TAM_de$p_val < 0.01
+TAM_de
+```"
+"1","
+<!-- rnb-frame-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbImRhdGEuZnJhbWUiXSwibnJvdyI6NSwibmNvbCI6Niwic3VtbWFyeSI6eyJEZXNjcmlwdGlvbiI6WyJkZiBbNSDDlyA2XSJdfX0sInJkZiI6Ikg0c0lBQUFBQUFBQUF3dHlpVERtaXVCaVlHQmdabUJoWVdKZ1pnVXlHVmhEUTl4MExSZ1lnQUlNREl3TUxBeWNJTG9DcUVnWXlHQURZajZRS252ekI3UFh0S1ZQc1M5ZmVOOUNlV21rL1ZsNy9mL3ZwQ0xzSDJVSU9CdTlDTFIvbGJDWi81UzVFa3o5L2c5WHRyOXNzdDJ5LzJzL1I2dTFFSkJtWW8vSzJ0U3kvMnZlUWQ2Vk14ZnMvMXBvYm1pN1Z3ZHUvdUdwald3cWQvVVpvTUQrREJpY3RWKzk5SEh3OTNNMzdYdldjQmlxdmF5RXExOHh1V1JQVnQwdiswbDUwM3Y5NzF2YlgvSzk5SEhsNytmMkd4WmY1N0l0V0dMZkFaR0hxLzhBTlpjQURRU2dFR0lGQndZRUl3R1VRR0xOUzh4TkxRWXlCTUFCQlJVc2lDOUx6SUZ5dUJMTDB1Tno4dE9OM0p6aDBza2xlb2JJSENNb2h4T3NNVDR4SlFzcXdGYWNtWjZYbVlabUtXZFJmcmtlc3NXc1VBa1daMmNmbUZtc3ZvNUJ6djR3VG9pN214UGN5Z0FYSUEvSzRRaHdjWFl4OUhFM1F2ZFljazVpTWN4OG1DQlhTbUpKb2w1YUVkQnFJTzhmbWhiMi9JS1N6UHc4b0NZbVlXandJV3RtTEVJVEVDak5BM2tpUlRjNW96UXZXOWZFQUJydXNERG5oZEtzU0d3MmlKMU0vOUY4enBhYWw1Nlpsd3B6ZkU1aVVpb3NBdmlBb1FVT0xMMkNvc3k4RXBoWGdLTEZlaVg1SllpSVNzN1BnWW1BUGNmd0R3QjFDQW4wTGdNQUFBPT0ifQ== -->
+
+<div data-pagedtable=\"false\">
+  <script data-pagedtable-source type=\"application/json\">
+{\"columns\":[{\"label\":[\"\"],\"name\":[\"_rn_\"],\"type\":[\"\"],\"align\":[\"left\"]},{\"label\":[\"p_val\"],\"name\":[1],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"avg_log2FC\"],\"name\":[2],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"pct.1\"],\"name\":[3],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"pct.2\"],\"name\":[4],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"p_val_adj\"],\"name\":[5],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"signif\"],\"name\":[6],\"type\":[\"lgl\"],\"align\":[\"right\"]}],\"data\":[{\"1\":\"0.0003643398\",\"2\":\"-1.051933\",\"3\":\"0.153\",\"4\":\"0.048\",\"5\":\"1\",\"6\":\"TRUE\",\"_rn_\":\"CCL2\"},{\"1\":\"0.0057696075\",\"2\":\"-1.347420\",\"3\":\"0.000\",\"4\":\"0.018\",\"5\":\"1\",\"6\":\"TRUE\",\"_rn_\":\"MARCO\"},{\"1\":\"0.2284908294\",\"2\":\"-1.312995\",\"3\":\"0.225\",\"4\":\"0.286\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"TGFB1\"},{\"1\":\"0.5752030671\",\"2\":\"-1.339540\",\"3\":\"0.054\",\"4\":\"0.065\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"PDGFB\"},{\"1\":\"0.8243041333\",\"2\":\"-1.340141\",\"3\":\"0.014\",\"4\":\"0.012\",\"5\":\"1\",\"6\":\"FALSE\",\"_rn_\":\"PDCD1LG2\"}],\"options\":{\"columns\":{\"min\":{},\"max\":[10],\"total\":[6]},\"rows\":{\"min\":[10],\"max\":[10],\"total\":[5]},\"pages\":{}}}
+  </script>
+</div>
+
+<!-- rnb-frame-end -->
+"

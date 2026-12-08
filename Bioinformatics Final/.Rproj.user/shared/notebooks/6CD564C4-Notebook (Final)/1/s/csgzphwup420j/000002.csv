@@ -1,0 +1,122 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyAtLS0tLS0tLS0gRGVmaW5lIE1hcmtlciBHZW5lIExpc3RzIC0tLS0tLS0tLVxuXG5hY3RpdmF0aW9uX2dlbmVzIDwtIGMoXCJUTkZcIiwgXCJDRDQwXCIsIFwiQ0Q4MFwiLCBcIkNEODZcIiwgXCJQVEdTMlwiLCBcIklSRjRcIiwgXCJTT0NTM1wiLCBcIlNPQ1MyXCIpXG5cbm0xX2dlbmVzIDwtIGMoXCJJTDFBXCIsIFwiSUwxQlwiLCBcIklMNlwiLCBcIlRMUjJcIiwgXCJUTFI0XCIsIFwiQ0Q4MFwiLCBcIkNEODZcIiwgXCJDRDY4XCIsIFwiQ1hDTDlcIiwgXCJDWENMMTBcIilcblxubTJfZ2VuZXMgPC0gYyhcIlRHRkIxXCIsIFwiQ0QxNjNcIiwgXCJNUkMxXCIsIFwiSUwxMFwiLCBcIkNDTDE3XCIsIFwiQ0NMMThcIiwgXCJDQ0wyMlwiLCBcIlBQQVJHXCIsIFwiQ1NGMVJcIiwgXCJTVEFUNlwiKVxuXG50YW1fZ2VuZXMgPC0gYyhcIlRHRkIxXCIsIFwiQ1NGMVwiLCBcIk1BUkNPXCIsIFwiQ0NMMlwiLCBcIlBER0ZCXCIsIFwiUERDRDFMRzJcIilcblxuIyBDaGVjayBpZiB3ZSBoYXZlIGRhdGEgZm9yIHRoZXNlIGdlbmVzXG5tMV9wcmVzZW5jZSA8LSBkYXRhLmZyYW1lKFxuICBnZW5lICAgID0gbTFfZ2VuZXMsXG4gIGluX2RhdGEgPSBtMV9nZW5lcyAlaW4lIHJvd25hbWVzKHNldXJhdF9hbGwpXG4pXG5tMl9wcmVzZW5jZSA8LSBkYXRhLmZyYW1lKFxuICBnZW5lICAgID0gbTJfZ2VuZXMsXG4gIGluX2RhdGEgPSBtMl9nZW5lcyAlaW4lIHJvd25hbWVzKHNldXJhdF9hbGwpXG4pXG5hY3RfcHJlc2VuY2UgPC0gZGF0YS5mcmFtZShcbiAgZ2VuZSAgICA9IGFjdGl2YXRpb25fZ2VuZXMsXG4gIGluX2RhdGEgPSBhY3RpdmF0aW9uX2dlbmVzICVpbiUgcm93bmFtZXMoc2V1cmF0X2FsbClcbilcbnRhbV9wcmVzZW5jZSA8LSBkYXRhLmZyYW1lKFxuICBnZW5lICAgID0gdGFtX2dlbmVzLFxuICBpbl9kYXRhID0gdGFtX2dlbmVzICVpbiUgcm93bmFtZXMoc2V1cmF0X2FsbClcbilcbiMgQ2hlY2sgd2hpY2ggYXJlIG1pc3NpbmcgYW5kIHJlbW92ZSBmcm9tIHRoZSBsaXN0XG5taXNzaW5nX20xICA8LSBtMV9wcmVzZW5jZSRnZW5lWyFtMV9wcmVzZW5jZSRpbl9kYXRhXVxubWlzc2luZ19tMiAgPC0gbTJfcHJlc2VuY2UkZ2VuZVshbTJfcHJlc2VuY2UkaW5fZGF0YV1cbm1pc3NpbmdfYWN0IDwtIGFjdF9wcmVzZW5jZSRnZW5lWyFhY3RfcHJlc2VuY2UkaW5fZGF0YV1cbm1pc3NpbmdfdGFtIDwtIHRhbV9wcmVzZW5jZSRnZW5lWyF0YW1fcHJlc2VuY2UkaW5fZGF0YV1cblxubWlzc2luZ19tMVxuYGBgIn0= -->
+
+```r
+# --------- Define Marker Gene Lists ---------
+
+activation_genes <- c(\"TNF\", \"CD40\", \"CD80\", \"CD86\", \"PTGS2\", \"IRF4\", \"SOCS3\", \"SOCS2\")
+
+m1_genes <- c(\"IL1A\", \"IL1B\", \"IL6\", \"TLR2\", \"TLR4\", \"CD80\", \"CD86\", \"CD68\", \"CXCL9\", \"CXCL10\")
+
+m2_genes <- c(\"TGFB1\", \"CD163\", \"MRC1\", \"IL10\", \"CCL17\", \"CCL18\", \"CCL22\", \"PPARG\", \"CSF1R\", \"STAT6\")
+
+tam_genes <- c(\"TGFB1\", \"CSF1\", \"MARCO\", \"CCL2\", \"PDGFB\", \"PDCD1LG2\")
+
+# Check if we have data for these genes
+m1_presence <- data.frame(
+  gene    = m1_genes,
+  in_data = m1_genes %in% rownames(seurat_all)
+)
+m2_presence <- data.frame(
+  gene    = m2_genes,
+  in_data = m2_genes %in% rownames(seurat_all)
+)
+act_presence <- data.frame(
+  gene    = activation_genes,
+  in_data = activation_genes %in% rownames(seurat_all)
+)
+tam_presence <- data.frame(
+  gene    = tam_genes,
+  in_data = tam_genes %in% rownames(seurat_all)
+)
+# Check which are missing and remove from the list
+missing_m1  <- m1_presence$gene[!m1_presence$in_data]
+missing_m2  <- m2_presence$gene[!m2_presence$in_data]
+missing_act <- act_presence$gene[!act_presence$in_data]
+missing_tam <- tam_presence$gene[!tam_presence$in_data]
+
+missing_m1
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+# --------- Define Marker Gene Lists ---------
+
+activation_genes <- c(\"TNF\", \"CD40\", \"CD80\", \"CD86\", \"PTGS2\", \"IRF4\", \"SOCS3\", \"SOCS2\")
+
+m1_genes <- c(\"IL1A\", \"IL1B\", \"IL6\", \"TLR2\", \"TLR4\", \"CD80\", \"CD86\", \"CD68\", \"CXCL9\", \"CXCL10\")
+
+m2_genes <- c(\"TGFB1\", \"CD163\", \"MRC1\", \"IL10\", \"CCL17\", \"CCL18\", \"CCL22\", \"PPARG\", \"CSF1R\", \"STAT6\")
+
+tam_genes <- c(\"TGFB1\", \"CSF1\", \"MARCO\", \"CCL2\", \"PDGFB\", \"PDCD1LG2\")
+
+# Check if we have data for these genes
+m1_presence <- data.frame(
+  gene    = m1_genes,
+  in_data = m1_genes %in% rownames(seurat_all)
+)
+m2_presence <- data.frame(
+  gene    = m2_genes,
+  in_data = m2_genes %in% rownames(seurat_all)
+)
+act_presence <- data.frame(
+  gene    = activation_genes,
+  in_data = activation_genes %in% rownames(seurat_all)
+)
+tam_presence <- data.frame(
+  gene    = tam_genes,
+  in_data = tam_genes %in% rownames(seurat_all)
+)
+# Check which are missing and remove from the list
+missing_m1  <- m1_presence$gene[!m1_presence$in_data]
+missing_m2  <- m2_presence$gene[!m2_presence$in_data]
+missing_act <- act_presence$gene[!act_presence$in_data]
+missing_tam <- tam_presence$gene[!tam_presence$in_data]
+
+missing_m1
+```"
+"1","character(0)
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubWlzc2luZ19tMlxuYGBgIn0= -->
+
+```r
+missing_m2
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+missing_m2
+```"
+"1","character(0)
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubWlzc2luZ19hY3RcbmBgYCJ9 -->
+
+```r
+missing_act
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+missing_act
+```"
+"1","character(0)
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubWlzc2luZ190YW1cbmBgYCJ9 -->
+
+```r
+missing_tam
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+missing_tam
+```"
+"1","character(0)
+"
